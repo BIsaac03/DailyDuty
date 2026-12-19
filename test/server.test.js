@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { createDailyTask, createServer } = require('../server');
+const { createDailyTask, createServer, seededRandom, FIRST_PICKS } = require('../server');
 const { tasks } = require('../tasks.json');
 
 const FRIDAY = Date.parse('2026-12-18T12:00:00-06:00');
@@ -26,6 +26,8 @@ function setUp(t, list = tasks) {
     ...files,
     setTasks,
     start: (random) => createDailyTask({ ...files, random }),
+    startSeeded: () => createDailyTask({ ...files, randomFor: seededRandom, firstPicks: FIRST_PICKS }),
+    wipe: () => fs.rmSync(files.historyFile, { force: true }),
     saved: () => JSON.parse(fs.readFileSync(files.historyFile, 'utf8')),
   };
 }
@@ -68,6 +70,42 @@ test('days the server was off are filled in', (t) => {
   const { history } = site.saved();
   assert.equal(history.length, 11);
   assert.equal(history.at(-1).day, '2026-12-28');
+});
+
+test('a wiped history is rebuilt with the same picks', (t) => {
+  const steady = setUp(t);
+  const wiped = setUp(t);
+  const taskAt = steady.startSeeded();
+  for (let i = 0; i < 100; i++) {
+    const now = FRIDAY + i * DAY_MS;
+    const expected = taskAt(now);
+    wiped.wipe();
+    assert.deepEqual(wiped.startSeeded()(now), expected, expected.day);
+  }
+  assert.deepEqual(wiped.saved(), steady.saved());
+});
+
+test('catching up from a saved history gives the same picks', (t) => {
+  const daily = setUp(t);
+  const late = setUp(t);
+  const taskAt = daily.startSeeded();
+  for (let i = 0; i <= 30; i++) taskAt(FRIDAY + i * DAY_MS);
+  late.startSeeded()(FRIDAY + 10 * DAY_MS);
+  late.startSeeded()(FRIDAY + 30 * DAY_MS);
+  assert.deepEqual(late.saved(), daily.saved());
+});
+
+test('a new history starts from the first pick', (t) => {
+  const [first] = FIRST_PICKS;
+  const site = setUp(t, [{ id: first.id, title: 'First', minutes: 5, type: first.type }]);
+  assert.equal(site.startSeeded()(FRIDAY).task.id, first.id);
+  assert.deepEqual(site.saved().history, FIRST_PICKS);
+});
+
+// A different sequence would rewrite every past pick on the live site.
+test('each date keeps its random numbers', () => {
+  const random = seededRandom('2026-12-19');
+  assert.deepEqual([random(), random(), random()].map((x) => x * 2 ** 32), [1578976915, 2733294379, 1537341912]);
 });
 
 test('editing today’s task waits until the next day', (t) => {

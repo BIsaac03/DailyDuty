@@ -1,15 +1,30 @@
 'use strict';
 
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const { dayAt, nextSwitch } = require('./lib/day');
+const { addDays, dayAt, nextSwitch } = require('./lib/day');
 const { picksThrough } = require('./lib/picker');
 
 // OneDrive and virus scanners can lock a file for a moment.
 const LOCK_ERRORS = new Set(['EBUSY', 'EPERM', 'EACCES']);
 const LOCK_ATTEMPTS = 10;
 const LOCK_WAIT_MS = 100;
+
+// Free hosting wipes the history, so it is replayed from here. Changing this or seededRandom changes the live task.
+const FIRST_PICKS = [{ day: '2026-12-18', id: 'story-100-years', type: 'Reading', round: 1 }];
+
+// The same date always gives the same random numbers (mulberry32, seeded by the date).
+function seededRandom(day) {
+  let seed = createHash('sha256').update(day).digest().readUInt32LE(0);
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 2 ** 32;
+  };
+}
 
 // Synchronous on purpose: two requests at the day change can't both make a pick.
 function retryLocked(action) {
@@ -54,8 +69,9 @@ function publicTask({ id, title, minutes, type, suggestions = [] }) {
 }
 
 // The saved state is the pick history plus a copy of today's task. The copy is what lets an edit to
-// tasks.json, even deleting today's task, wait until the next day.
-function createDailyTask({ tasksFile, historyFile, random = Math.random }) {
+// tasks.json, even deleting today's task, wait until the next day. If the file is wiped, the replay
+// uses the current tasks.json, so then edits apply at once.
+function createDailyTask({ tasksFile, historyFile, random = Math.random, randomFor = () => random, firstPicks = [] }) {
   let cached = null;
 
   return function taskAt(now) {
@@ -64,7 +80,12 @@ function createDailyTask({ tasksFile, historyFile, random = Math.random }) {
       let state = readState(historyFile) ?? cached;
       if (!state || state.history.at(-1).day < day) {
         const { tasks } = readJson(tasksFile);
-        const history = picksThrough(tasks, state?.history ?? [], day, random);
+        let history = state?.history ?? firstPicks;
+        // One day at a time, so catching up gives the same picks as running every day.
+        while (!history.length || history.at(-1).day < day) {
+          const next = history.length ? addDays(history.at(-1).day, 1) : day;
+          history = picksThrough(tasks, history, next, randomFor(next));
+        }
         const { id } = history.at(-1);
         state = { history, task: publicTask(tasks.find((task) => task.id === id)) };
         saveState(historyFile, state);
@@ -110,6 +131,8 @@ function main() {
   const taskAt = createDailyTask({
     tasksFile: path.join(__dirname, 'tasks.json'),
     historyFile: path.join(DATA_DIR, 'history.json'),
+    randomFor: seededRandom,
+    firstPicks: FIRST_PICKS,
   });
   const server = createServer({ taskAt, pageFile: path.join(__dirname, 'public', 'index.html') });
 
@@ -133,4 +156,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { createDailyTask, createServer };
+module.exports = { createDailyTask, createServer, seededRandom, FIRST_PICKS };
