@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Small Thing</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink: #20202b; --paper: #fffaf0; --day: #f2b84b; --display: Rockwell, "Roboto Slab", Georgia, serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { display: flex; flex-direction: column; margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--day); color: var(--ink); font: 18px/1.55 "Segoe UI", system-ui, sans-serif; transition: background-color .35s; }
+  button, a { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .page { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: 980px; margin: 0 auto; padding: 20px 20px 36px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-bottom: 30px; }
+  .name { font: 700 18px var(--display); }
+  .countdown { font-size: 14px; }
+  .countdown b { font-variant-numeric: tabular-nums; }
+
+  /* A tear-off desk calendar: rings, perforation, one page per day */
+  .sheet { position: relative; flex: 1 0 auto; max-height: 580px; display: flex; flex-direction: column; margin: auto 0; padding-top: 34px;background: var(--paper); border-radius: 6px; }
+  /* "space" repeats only whole tiles, so no ring is clipped. Each tile has a ring in its middle. */
+  .sheet::before { content: ""; position: absolute; top: -16px; left: calc(7% - 18px); right: calc(7% - 18px); height: 32px; background: linear-gradient(90deg, transparent 18px, var(--ink) 18px 26px, transparent 26px) 0 0 / 44px 100% space no-repeat; }
+  .sheet::after { content: ""; position: absolute; top: 28px; left: 0; right: 0; border-top: 2px dashed #d8cfbf; }
+  .sheet.turn { animation: turn .4s ease-out; transform-origin: top; }
+  @keyframes turn { from { transform: perspective(1200px) rotateX(-22deg); opacity: .4; } }
+
+  .stamp { position: absolute; z-index: 1; top: 50px; right: 20px; padding: 0 12px; border: 4px solid #b3261e; color: #b3261e; background: var(--paper); font: 700 26px var(--display); transform: rotate(9deg); }
+
+  /* The task is the focal point; everything else is a small label around it */
+  /* Every row but the title has a fixed height, so the title gets the same space every day */
+  .task { flex: 1 0 auto; display: flex; flex-direction: column; padding: 28px 48px 20px; text-align: center; }
+  .task > :not(.title-space) { flex: none; }
+  .date { height: 24px; margin: 0; font-size: 15px; line-height: 24px; }
+  .title-space { position: relative; flex: 1 0 64px; margin: 28px 0 16px; }
+  /* Absolute, so the text can never resize the calendar. fitTitle() sets the font size. */
+  h1 { position: absolute; top: 50%; left: 0; width: 100%; margin: 0; transform: translateY(-50%); font: 700 48px/1.08 var(--display); text-wrap: balance; }
+  .meta { display: flex; justify-content: center; align-items: center; gap: 10px; height: 52px; font-size: 16px; white-space: nowrap; }
+  .category { display: flex; flex-direction: column; align-items: center; line-height: 22px; }
+  .icon { flex: none; width: 30px; height: 30px; fill: var(--day); stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .time { padding: 2px 10px; background: var(--day); border-radius: 4px; font-weight: 600; }
+  .link-row { height: 28px; margin: 4px 0 8px; line-height: 28px; }
+  .ask { height: 100%; min-height: 24px; padding: 0 6px; border: 0; background: none; font-size: 16px; font-weight: 600; line-height: 1; text-decoration: underline; text-underline-offset: 3px; vertical-align: top; }
+  .finish { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #praise { height: 24px; font-size: 15px; line-height: 24px; } /* reserved so clicking Done doesn't shift the task */
+  .finish button { height: 48px; padding: 0 28px; border: 2px solid var(--ink); border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; }
+  .finish button[data-done="true"] { background: none; color: var(--ink); }
+  /* Until the first task arrives. The rows keep their space, so nothing moves when it does. */
+  .loading .countdown, .loading .meta, .loading .finish { visibility: hidden; }
+  body.loading { transition: none; }
+
+  /* Opened only when the visitor asks. Scrolls inside itself when the list is long. */
+  .picks { width: min(560px, calc(100% - 28px)); max-height: calc(100% - 28px); padding: 0; overflow: hidden; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); }
+  .picks[open] { display: flex; flex-direction: column; }
+  .picks::backdrop { background: rgb(32 32 43 / .6); }
+  .picks-head { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 2px dashed #d8cfbf; }
+  .picks-head h2 { margin: 0; font: 700 22px/1.2 var(--display); }
+  .picks-head button { min-height: 40px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 4px; background: none; font-size: 15px; font-weight: 600; }
+  .picks-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 12px; }
+  .picks ul { margin: 0; padding: 0; list-style: none; }
+  .picks li { padding: 10px 0; overflow-wrap: anywhere; }
+  .picks li + li { border-top: 1px solid #d8cfbf; }
+  .pick-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .picks li a { font-weight: 700; line-height: 1.35; text-underline-offset: 3px; }
+  .picks li p { margin: 2px 0 0; font-size: 14px; line-height: 1.4; }
+  .warning { padding: 1px 8px; border-radius: 4px; background: #b3261e; color: var(--paper); font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+  noscript p { margin: 0; padding: 8px; text-align: center; }
+
+  /* The stacked category needs compacting sooner than the rest, or the title shrinks on short laptop windows */
+  @media (max-height: 680px) {
+    .meta { height: 40px; }
+    .category { line-height: 18px; }
+    .icon { width: 22px; height: 22px; }
+  }
+
+  /* Short screens, such as phones held sideways */
+  @media (max-height: 520px) {
+    .page { padding: 6px 20px 8px; }
+    header { margin-bottom: 18px; }
+    .stamp { top: 40px; right: 16px; font-size: 18px; }
+    .task { padding: 8px 32px 6px; }
+    .title-space { flex-basis: 48px; margin: 16px 0 4px; }
+    .link-row { height: 22px; margin: 0 0 2px; line-height: 22px; }
+    .finish { gap: 0; }
+    .finish button { height: 36px; }
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 12px 14px 16px; }
+    header { flex-direction: column; align-items: center; margin-bottom: 24px; }
+    .stamp { top: 44px; right: 14px; font-size: 20px; }
+    .task { padding: 52px 14px 12px; } /* top room for the stamp, which would hit the date on narrow screens */
+    .title-space { margin: 12px 0; }
+    .meta { gap: 7px; font-size: 14px; }
+    #praise { height: 18px; font-size: 13px; line-height: 18px; }
+  }
+  /* Narrow and short, such as a small window */
+  @media (max-width: 720px) and (max-height: 520px) {
+    .page { padding: 6px 14px 8px; }
+    header { flex-direction: row; margin-bottom: 18px; }
+    .stamp { top: 38px; font-size: 16px; }
+    .task { padding: 36px 14px 4px; }
+    .title-space { margin: 8px 0 4px; }
+  }
+  @media (min-width: 480px) and (max-width: 720px) and (max-height: 520px) {
+    .task { padding-top: 6px; } /* wide enough for the stamp to sit beside the date */
+    .title-space { margin-top: 20px; } /* keeps a long title clear of the stamp */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body { transition: none; }
+    .sheet.turn { animation: none; }
+  }
+</style>
+</head>
+<body class="loading">
+<noscript><p>JavaScript required.</p></noscript>
+
+<div class="page">
+  <header>
+    <div class="name">One Small Thing</div>
+    <div class="countdown">Next task in <b id="countdown"></b></div>
+  </header>
+
+  <main class="sheet" id="sheet">
+    <div class="stamp" id="stamp" hidden>DONE</div>
+
+    <article class="task">
+      <p class="date" id="date"></p>
+      <div class="title-space" id="title-space"><h1 id="title" aria-live="polite">Loading…</h1></div>
+      <div class="meta">
+        <span class="category">
+          <svg class="icon" id="icon" viewBox="0 0 120 120" aria-hidden="true" hidden></svg>
+          <span id="kind"></span>
+        </span>
+        <span class="time" id="time"></span>
+      </div>
+      <div class="link-row"><button class="ask" id="ask" type="button" aria-haspopup="dialog" hidden>Need a suggestion?</button></div>
+      <div class="finish">
+        <button id="done" type="button"></button>
+        <span id="praise" role="status"></span>
+      </div>
+    </article>
+  </main>
+</div>
+
+<dialog class="picks" id="picks" aria-labelledby="picks-title">
+  <div class="picks-head">
+    <h2 id="picks-title">A few ideas</h2>
+    <button id="picks-close" type="button">Close</button>
+  </div>
+  <div class="picks-body" id="picks-body">
+    <ul id="picks-list"></ul>
+  </div>
+</dialog>
+
+<script>
+// One look per task type in tasks.json. A type missing here gets the default color and no icon.
+const TYPES = new Map(Object.entries({
+  Social: {
+    color: '#f49a7c', // speech bubble
+    icon: '<path d="M14 24h92v60H58L34 104V84H14z"/><path fill="none" d="M34 46h52M34 62h32"/>',
+  },
+  Creative: {
+    color: '#86b8e6', // paint palette
+    icon: '<path d="M60 14C32 14 10 34 10 61s22 45 46 45c10 0 14-8 10-16-4-9 2-17 12-17h14c10 0 18-8 18-19 0-23-22-40-50-40z"/><g fill="#20202b" stroke="none"><circle cx="34" cy="62" r="8"/><circle cx="48" cy="38" r="8"/><circle cx="78" cy="40" r="8"/></g>',
+  },
+  Exploring: {
+    color: '#8fcb9b', // compass
+    icon: '<circle cx="60" cy="60" r="46"/><path fill="#fffaf0" d="M80 40 68 68 40 80l12-28z"/>',
+  },
+  Making: {
+    color: '#c3a6e0', // scissors
+    icon: '<path fill="none" stroke-width="9" d="M40 80 84 12M80 80 36 12"/><circle cx="30" cy="92" r="17"/><circle cx="90" cy="92" r="17"/>',
+  },
+  Writing: {
+    color: '#d6c2a4', // pencil
+    icon: '<path d="m14 106 8-30 58-58 22 22-58 58z"/><path fill="none" d="m22 76 22 22M68 30l22 22"/>',
+  },
+  Physical: {
+    color: '#b8d264', // runner
+    icon: '<circle cx="78" cy="20" r="13"/><path fill="none" stroke-width="10" d="m22 50 22-14 22 8 16 18 22-4M66 44 52 70l24 14-6 26M52 70 40 88H14"/>',
+  },
+  Mindfulness: {
+    color: '#b4dcee', // lotus
+    icon: '<path d="M60 100C30 102 12 84 10 52c28 0 46 18 50 48zM60 100c30 2 48-16 50-48-28 0-46 18-50 48z"/><path d="M60 18c22 22 22 56 0 82-22-26-22-60 0-82z"/>',
+  },
+  Learning: {
+    color: '#f3e27a', // light bulb
+    icon: '<path d="M42 88c0-14-20-22-20-44a38 38 0 0 1 76 0c0 22-20 30-20 44z"/><path fill="none" d="M44 106h32M60 88V60M48 48l12 12 12-12"/>',
+  },
+  Giving: {
+    color: '#dc8390', // gift
+    icon: '<path d="M20 54h80v54H20zM12 34h96v20H12z"/><path fill="none" d="M60 34v74M60 34C30 34 28 10 42 10S60 34 60 34s4-24 18-24 12 24-18 24z"/>',
+  },
+  Film: {
+    color: '#ee9fb9', // clapperboard
+    icon: '<path d="M14 46h92v58H14zM14 46l-4-18 88-14 4 18z"/><path fill="none" d="m36 24 12 16M66 19l12 16"/>',
+  },
+  Reading: {
+    color: '#72c5c0', // book
+    icon: '<path d="M60 32C44 18 24 18 10 24v70c14-6 34-6 50 8 16-14 36-14 50-8V24c-14-6-34-6-50 8z"/><path fill="none" d="M60 32v70"/>',
+  },
+  Music: {
+    color: '#f2b84b', // headphones
+    icon: '<path fill="none" d="M18 74V58a42 42 0 0 1 84 0v16"/><path d="M14 68h22v36H14zM84 68h22v36H84z"/>',
+  },
+}));
+
+const REFRESH_MS = 10 * 60000;
+const RETRY_MS = 5000;
+const TIMEOUT_MS = 10000;
+const CLOCK_JUMP_MS = 90000; // longer than the once-a-minute timers of a background tab
+
+const $ = (id) => document.getElementById(id);
+// Days are 'YYYY-MM-DD', which Date reads as UTC midnight, so the viewer's time zone can't shift them.
+const dateLabel = (day, options) => new Date(day).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
+
+function durationLabel(minutes) {
+  if (Array.isArray(minutes)) return `${minutes.join('–')} minutes`;
+  const count = (n, unit) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+  if (minutes < 60) return count(minutes, 'minute');
+  return count(Math.floor(minutes / 60), 'hour') + (minutes % 60 ? ` ${count(minutes % 60, 'minute')}` : '');
+}
+
+function readCompleted() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('completed') || '[]');
+    return new Set(Array.isArray(saved) ? saved : []);
+  } catch {
+    return null; // storage unavailable or unreadable
+  }
+}
+
+let current = null; // the server's last answer
+let clockOffset = 0; // server clock minus this device's clock, which may be wrong
+let refreshAt = 0;
+let lastTick = Date.now();
+let requesting = false;
+let completed = readCompleted() ?? new Set();
+
+function renderDone() {
+  if (!current) return;
+  const done = completed.has(current.day);
+  $('stamp').hidden = !done;
+  $('done').dataset.done = done;
+  $('done').textContent = done ? 'Undo' : 'I did it';
+  $('praise').textContent = done ? 'See you tomorrow.' : '';
+}
+
+// Built with textContent, so text from tasks.json is never read as HTML.
+function pickItem(pick, index) {
+  const item = document.createElement('li');
+  const name = Object.assign(document.createElement('div'), { className: 'pick-name' });
+  const link = document.createElement('a');
+  link.textContent = pick.title;
+  if (/^https?:\/\//i.test(pick.url)) Object.assign(link, { href: pick.url, target: '_blank', rel: 'noopener noreferrer' });
+  name.append(link);
+  if (pick.dark) {
+    const warning = Object.assign(document.createElement('span'), {
+      id: `warning-${index}`, className: 'warning', textContent: 'May be upsetting',
+    });
+    link.setAttribute('aria-describedby', warning.id); // read out when tabbing to the link
+    name.append(warning);
+  }
+  item.append(name);
+
+  const line = (text) => {
+    if (text) item.append(Object.assign(document.createElement('p'), { textContent: text }));
+  };
+  const details = [pick.creator, pick.year, pick.country, pick.genre, pick.minutes && `${pick.minutes} min`];
+  line(details.filter(Boolean).join(' · '));
+  line(pick.note);
+  line(pick.credit); // required by the license
+  return item;
+}
+
+function listPicks() {
+  $('picks-list').replaceChildren(...current.task.suggestions.map(pickItem));
+}
+
+// Each task starts with the panel closed and empty.
+function resetSuggestions() {
+  $('picks').close();
+  $('picks-list').replaceChildren();
+  $('ask').hidden = !current.task.suggestions.length;
+}
+
+// Each screen has one standard size, based only on the space. Titles too long for it shrink to fit.
+function fitTitle() {
+  const space = $('title-space');
+  const title = $('title');
+  const { clientWidth: width, clientHeight: height } = space;
+  // The area limit is roughly the size at which a 40-character title fits.
+  const standard = Math.floor(Math.min(84, width * 0.135, height * 0.4, Math.sqrt(width * height / 34)));
+  let low = 8;
+  let high = standard;
+  while (low < high) {
+    const size = Math.ceil((low + high) / 2);
+    title.style.fontSize = `${size}px`;
+    if (title.offsetHeight <= space.clientHeight && title.scrollWidth <= space.clientWidth) low = size;
+    else high = size - 1;
+  }
+  title.style.fontSize = `${low}px`;
+}
+
+function render() {
+  const { day, task } = current;
+  const look = TYPES.get(task.type);
+
+  if (look) document.body.style.setProperty('--day', look.color);
+  else document.body.style.removeProperty('--day');
+  $('icon').innerHTML = look ? look.icon : '';
+  $('icon').toggleAttribute('hidden', !look); // SVG elements have no .hidden property
+  resetSuggestions();
+
+  void getComputedStyle(document.body).backgroundColor; // applies the first color before fades switch on
+  document.body.classList.remove('loading');
+  $('date').textContent = dateLabel(day, { weekday: 'long', month: 'long', day: 'numeric' });
+  $('kind').textContent = task.type;
+  $('title').textContent = task.title;
+  $('time').textContent = durationLabel(task.minutes);
+  renderDone();
+  fitTitle();
+
+  $('sheet').classList.remove('turn');
+  void $('sheet').offsetWidth; // restart the page-turn animation
+  $('sheet').classList.add('turn');
+}
+
+async function load() {
+  if (requesting) return;
+  requesting = true;
+  try {
+    const response = await fetch('/api/today', { cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!response.ok) throw new Error(`The server answered ${response.status}`);
+    const next = await response.json();
+
+    const received = Date.now();
+    clockOffset = next.now - received;
+    refreshAt = Math.min(received + REFRESH_MS, next.nextSwitch - clockOffset);
+
+    const changed = !current || next.day !== current.day || JSON.stringify(next.task) !== JSON.stringify(current.task);
+    current = next;
+    if (changed) render();
+    showCountdown();
+  } catch (error) {
+    console.warn('Could not load the task.', error);
+    refreshAt = Date.now() + RETRY_MS;
+    // A task that is already showing stays up while this retries.
+    if (!current) {
+      $('title').textContent = 'Couldn’t load. Retrying…';
+      fitTitle();
+    }
+  } finally {
+    requesting = false;
+  }
+}
+
+function showCountdown() {
+  if (!current) return;
+  const seconds = Math.max(0, Math.ceil((current.nextSwitch - Date.now() - clockOffset) / 1000));
+  $('countdown').textContent = [seconds / 3600, (seconds / 60) % 60, seconds % 60]
+    .map((n) => String(Math.floor(n)).padStart(2, '0')).join(':');
+}
+
+function tick() {
+  const now = Date.now();
+  const jumped = Math.abs(now - lastTick) > CLOCK_JUMP_MS; // sleep, or the clock was changed
+  lastTick = now;
+  if (jumped || now >= refreshAt) load();
+  showCountdown();
+}
+
+$('done').onclick = () => {
+  if (completed.has(current.day)) completed.delete(current.day);
+  else completed.add(current.day);
+  try { localStorage.setItem('completed', JSON.stringify([...completed])); } catch { /* storage unavailable */ }
+  renderDone();
+};
+
+$('ask').onclick = () => {
+  listPicks();
+  $('picks').showModal();
+  $('picks-body').scrollTop = 0;
+};
+$('picks-close').onclick = () => $('picks').close();
+// The dialog's children cover all of it, so a click on the dialog itself is on the backdrop.
+$('picks').onclick = (event) => {
+  if (event.target === $('picks')) $('picks').close();
+};
+
+// Keep other open tabs in step, so one can't overwrite what another saved.
+addEventListener('storage', () => {
+  completed = readCompleted() ?? completed;
+  renderDone();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) load();
+});
+
+new ResizeObserver(fitTitle).observe($('title-space'));
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>

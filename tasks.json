@@ -1,0 +1,211 @@
+{
+  "_fields": {
+    "id": "Stable identifier for the task.",
+    "title": "Shown to the user. Must make sense on its own.",
+    "minutes": "Estimated minutes to complete: a number, or [min, max] when it depends on what the user picks. Never over 90.",
+    "type": "Social, Creative, Exploring, Making, Writing, Physical, Mindfulness, Learning, Giving, Film, Reading or Music.",
+    "difficulty": "How much the user has to put in (effort, preparation, social nerve): 1 easiest to 5 hardest.",
+    "fit": "How well the task fits the site's goal of mental well-being through novelty and small breaks in routine: 1 sticks out or could do harm, 10 seamless.",
+    "fitNote": "Why, when fit is below 7.",
+    "suggestions": "Optional. Shown only if the user asks for a specific pick. Each has a free, no-sign-up link. dark: true marks potentially distressing works.",
+    "credit": "Attribution the license requires; show it wherever the link is shown."
+  },
+  "tasks": [
+    { "id": "call-relative", "title": "Call a relative instead of texting", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 7 },
+    { "id": "thank-teacher", "title": "Write a thank-you note to a past teacher", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 8 },
+    { "id": "relative-first-job", "title": "Ask an older relative about their first job", "minutes": 20, "type": "Social", "difficulty": 3, "fit": 6, "fitNote": "Assumes a living older relative; may sting for someone who has lost theirs." },
+    { "id": "old-photo-friend", "title": "Send a friend a photo from 5 years ago", "minutes": 5, "type": "Social", "difficulty": 1, "fit": 9 },
+    { "id": "neighbor-name", "title": "Learn the name of a neighbor", "minutes": 10, "type": "Social", "difficulty": 4, "fit": 6, "fitNote": "A real hurdle for shy or anxious users." },
+    { "id": "postcard", "title": "Mail a postcard to a friend", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 6, "fitNote": "Needs a postcard and a stamp on hand, so many users can't do it the same day." },
+    { "id": "coworker-story", "title": "Ask a coworker how they got into their job", "minutes": 10, "type": "Social", "difficulty": 3, "fit": 6, "fitNote": "Assumes the user has a job and coworkers." },
+
+    { "id": "sketch-window", "title": "Sketch the view from your window", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
+    { "id": "blind-contour-hand", "title": "Draw your hand without looking at the paper", "minutes": 10, "type": "Creative", "difficulty": 2, "fit": 10 },
+    { "id": "other-hand-portrait", "title": "Draw a self-portrait with your other hand", "minutes": 10, "type": "Creative", "difficulty": 2, "fit": 9 },
+    { "id": "neighborhood-map", "title": "Draw a map of your neighborhood from memory", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
+    { "id": "coat-of-arms", "title": "Design your own coat of arms", "minutes": 20, "type": "Creative", "difficulty": 3, "fit": 8 },
+    { "id": "imaginary-creature", "title": "Draw an imaginary creature, then name it", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
+
+    { "id": "new-route-home", "title": "Take a different route home", "minutes": 20, "type": "Exploring", "difficulty": 2, "fit": 9 },
+    { "id": "unvisited-shop", "title": "Go into a shop you always walk past", "minutes": 15, "type": "Exploring", "difficulty": 2, "fit": 8 },
+    { "id": "lunch-somewhere-new", "title": "Eat lunch somewhere new", "minutes": 30, "type": "Exploring", "difficulty": 2, "fit": 7 },
+    { "id": "unnoticed-street", "title": "Find 5 things you’ve never noticed on your street", "minutes": 15, "type": "Exploring", "difficulty": 2, "fit": 10 },
+    { "id": "library-first-pages", "title": "Read the first page of 5 library books", "minutes": 20, "type": "Exploring", "difficulty": 2, "fit": 8 },
+    { "id": "people-watch", "title": "Sit in a park and people-watch", "minutes": 20, "type": "Exploring", "difficulty": 1, "fit": 7 },
+
+    { "id": "new-country-dish", "title": "Cook a dish from a country you’ve never visited", "minutes": 60, "type": "Making", "difficulty": 4, "fit": 7 },
+    { "id": "paper-crane", "title": "Fold a paper crane", "minutes": 10, "type": "Making", "difficulty": 2, "fit": 9 },
+    { "id": "arrange-flowers", "title": "Arrange flowers or leaves in a glass", "minutes": 10, "type": "Making", "difficulty": 2, "fit": 9 },
+    { "id": "playlist-16", "title": "Make a playlist for your 16-year-old self", "minutes": 20, "type": "Making", "difficulty": 2, "fit": 9 },
+    { "id": "bake-scratch", "title": "Bake something from scratch", "minutes": 60, "type": "Making", "difficulty": 4, "fit": 7 },
+    { "id": "rearrange-shelf", "title": "Rearrange one shelf in your home", "minutes": 15, "type": "Making", "difficulty": 2, "fit": 6, "fitNote": "Can feel like a chore rather than a treat." },
+
+    { "id": "letter-past-self", "title": "Write a letter to yourself from 10 years ago", "minutes": 20, "type": "Writing", "difficulty": 3, "fit": 8 },
+    { "id": "ten-went-right", "title": "List 10 things that went right this year", "minutes": 10, "type": "Writing", "difficulty": 2, "fit": 9 },
+    { "id": "six-word-memoir", "title": "Write a six-word memoir", "minutes": 5, "type": "Writing", "difficulty": 2, "fit": 9 },
+    { "id": "morning-haiku", "title": "Write a haiku about your morning", "minutes": 10, "type": "Writing", "difficulty": 2, "fit": 9 },
+    { "id": "perfect-ordinary-day", "title": "Describe your perfect ordinary day", "minutes": 15, "type": "Writing", "difficulty": 2, "fit": 9 },
+    { "id": "story-first-page", "title": "Write the first page of a story", "minutes": 20, "type": "Writing", "difficulty": 3, "fit": 8 },
+
+    { "id": "dance-three-songs", "title": "Dance alone to three songs", "minutes": 10, "type": "Physical", "difficulty": 2, "fit": 9 },
+    { "id": "walk-no-headphones", "title": "Walk 20 minutes without headphones", "minutes": 20, "type": "Physical", "difficulty": 2, "fit": 9 },
+    { "id": "beginner-yoga", "title": "Try a beginner yoga video", "minutes": 20, "type": "Physical", "difficulty": 3, "fit": 8 },
+    { "id": "stretch-one-song", "title": "Stretch for one full song", "minutes": 5, "type": "Physical", "difficulty": 1, "fit": 9 },
+
+    { "id": "phone-free-meal", "title": "Eat a meal without your phone", "minutes": 20, "type": "Mindfulness", "difficulty": 2, "fit": 9 },
+    { "id": "do-nothing", "title": "Spend 10 minutes doing nothing at all", "minutes": 10, "type": "Mindfulness", "difficulty": 2, "fit": 9 },
+    { "id": "name-every-sound", "title": "Close your eyes and name every sound", "minutes": 5, "type": "Mindfulness", "difficulty": 1, "fit": 10 },
+    { "id": "shades-of-green", "title": "Find 10 shades of green outside", "minutes": 10, "type": "Mindfulness", "difficulty": 2, "fit": 6, "fitNote": "Hard in winter or in dense cities." },
+    { "id": "slow-tea", "title": "Make a cup of tea and drink it slowly", "minutes": 10, "type": "Mindfulness", "difficulty": 1, "fit": 9 },
+    { "id": "phone-free-sunset", "title": "Watch the sunset without your phone", "minutes": 20, "type": "Mindfulness", "difficulty": 1, "fit": 7 },
+
+    { "id": "card-trick", "title": "Learn a card trick", "minutes": 20, "type": "Learning", "difficulty": 3, "fit": 8 },
+    { "id": "new-knot", "title": "Learn to tie a new knot", "minutes": 10, "type": "Learning", "difficulty": 2, "fit": 8 },
+    { "id": "memorize-poem", "title": "Memorize a short poem", "minutes": 15, "type": "Learning", "difficulty": 3, "fit": 8 },
+    { "id": "identify-tree", "title": "Identify one tree on your street", "minutes": 15, "type": "Learning", "difficulty": 2, "fit": 7 },
+    { "id": "town-name", "title": "Learn how your town got its name", "minutes": 10, "type": "Learning", "difficulty": 1, "fit": 8 },
+    { "id": "thank-you-languages", "title": "Learn “thank you” in 5 languages", "minutes": 10, "type": "Learning", "difficulty": 2, "fit": 8 },
+
+    { "id": "kind-note-stranger", "title": "Leave a kind note for a stranger to find", "minutes": 5, "type": "Giving", "difficulty": 2, "fit": 9 },
+    { "id": "litter-one-block", "title": "Pick up litter along one block", "minutes": 15, "type": "Giving", "difficulty": 3, "fit": 7 },
+    { "id": "small-business-review", "title": "Write a review for a small business you love", "minutes": 5, "type": "Giving", "difficulty": 1, "fit": 8 },
+    { "id": "donate-clothes", "title": "Donate a bag of clothes you don’t wear", "minutes": 30, "type": "Giving", "difficulty": 3, "fit": 6, "fitNote": "More errand than break; needs a drop-off point nearby." },
+
+    {
+      "id": "silent-film", "title": "Watch a silent film", "minutes": [15, 80], "type": "Film", "difficulty": 2, "fit": 8,
+      "suggestions": [
+        { "title": "Sherlock Jr.", "year": 1924, "genre": "Comedy", "dark": false, "minutes": 45, "url": "https://archive.org/details/sherlockjr1924_201909" },
+        { "title": "A Trip to the Moon", "year": 1902, "genre": "Fantasy", "dark": false, "minutes": 13, "url": "https://archive.org/details/ATripToTheMoonGeorgeMelies" },
+        { "title": "The General", "year": 1926, "genre": "Action comedy", "dark": false, "minutes": 79, "url": "https://archive.org/details/The_General_Buster_Keaton" },
+        { "title": "The Cabinet of Dr. Caligari", "year": 1920, "genre": "Horror", "dark": true, "minutes": 74, "url": "https://archive.org/details/TheCabinetOfDr.Caligari1920FULLMOVIE" }
+      ]
+    },
+    {
+      "id": "black-and-white-movie", "title": "Watch a black-and-white movie", "minutes": [70, 85], "type": "Film", "difficulty": 1, "fit": 8,
+      "suggestions": [
+        { "title": "The Kid", "year": 1921, "genre": "Comedy-drama", "dark": false, "minutes": 70, "url": "https://commons.wikimedia.org/wiki/File:The_Kid_(1921).webm" },
+        { "title": "The Little Shop of Horrors", "year": 1960, "genre": "Horror comedy", "dark": false, "minutes": 72, "url": "https://archive.org/details/TheLittleShopOfHorrors1960_765" },
+        { "title": "Detour", "year": 1945, "genre": "Film noir", "dark": true, "minutes": 69, "url": "https://archive.org/details/detour1945HD" },
+        { "title": "D.O.A.", "year": 1949, "genre": "Film noir", "dark": true, "minutes": 83, "url": "https://archive.org/details/DOA1949_201710" }
+      ]
+    },
+    {
+      "id": "animated-short", "title": "Watch an animated short", "minutes": [5, 15], "type": "Film", "difficulty": 1, "fit": 9,
+      "suggestions": [
+        { "title": "Steamboat Willie", "year": 1928, "genre": "Comedy", "dark": false, "minutes": 8, "url": "https://archive.org/details/steamboat-willie_1928" },
+        { "title": "The Cat Came Back", "year": 1988, "genre": "Comedy", "dark": false, "minutes": 8, "url": "https://www.nfb.ca/film/the-cat-came-back/" },
+        { "title": "Superman: The Mechanical Monsters", "year": 1941, "genre": "Action", "dark": false, "minutes": 10, "url": "https://archive.org/details/superman_the_mechanical_monsters" },
+        { "title": "Neighbours", "year": 1952, "genre": "Allegory", "dark": true, "minutes": 8, "url": "https://www.nfb.ca/film/neighbours_voisins/" }
+      ]
+    },
+    {
+      "id": "foreign-movie", "title": "Watch a movie from another country", "minutes": [15, 75], "type": "Film", "difficulty": 2, "fit": 8,
+      "suggestions": [
+        { "title": "The Adventures of Prince Achmed", "year": 1926, "country": "Germany", "genre": "Animated fantasy", "dark": false, "minutes": 66, "url": "https://archive.org/details/prince-achmed-english-subtitles" },
+        { "title": "Entr’acte", "year": 1924, "country": "France", "genre": "Comedy", "dark": false, "minutes": 16, "url": "https://archive.org/details/entr-acte-1924-rene-clair" },
+        { "title": "Un Chien Andalou", "year": 1929, "country": "France", "genre": "Surreal", "dark": true, "minutes": 16, "url": "https://archive.org/details/UnChienAndalou_313" },
+        { "title": "Battleship Potemkin", "year": 1925, "country": "USSR", "genre": "Historical drama", "dark": true, "minutes": 73, "url": "https://archive.org/details/BattleshipPotemkin" }
+      ]
+    },
+    {
+      "id": "movie-1900s", "title": "Watch a movie from the 1900s", "minutes": [70, 85], "type": "Film", "difficulty": 1, "fit": 7,
+      "suggestions": [
+        { "title": "Safety Last!", "year": 1923, "genre": "Comedy", "dark": false, "minutes": 74, "url": "https://archive.org/details/safety-last-final_202506" },
+        { "title": "Nothing Sacred", "year": 1937, "genre": "Comedy", "dark": false, "minutes": 74, "url": "https://archive.org/details/NothingSacred" },
+        { "title": "Carnival of Souls", "year": 1962, "genre": "Horror", "dark": true, "minutes": 83, "url": "https://archive.org/details/CarnivalofSouls" }
+      ]
+    },
+
+    {
+      "id": "story-100-years", "title": "Read a story over 100 years old", "minutes": [15, 45], "type": "Reading", "difficulty": 2, "fit": 8,
+      "suggestions": [
+        { "title": "The Ransom of Red Chief", "creator": "O. Henry", "genre": "Comedy", "dark": false, "url": "https://en.wikisource.org/wiki/The_Ransom_of_Red_Chief" },
+        { "title": "The Red-Headed League", "creator": "Arthur Conan Doyle", "genre": "Mystery", "dark": false, "url": "https://en.wikisource.org/wiki/The_Adventures_of_Sherlock_Holmes_(1892,_US)/The_Red-Headed_League" },
+        { "title": "The Gift of the Magi", "creator": "O. Henry", "genre": "Heartwarming", "dark": false, "url": "https://en.wikisource.org/wiki/The_Gift_of_the_Magi" },
+        { "title": "The Tell-Tale Heart", "creator": "Edgar Allan Poe", "genre": "Horror", "dark": true, "url": "https://en.wikisource.org/wiki/Poe's_Tales_of_Mystery_and_Imagination/The_Tell-Tale_Heart" },
+        { "title": "To Build a Fire", "creator": "Jack London", "genre": "Survival", "dark": true, "url": "https://en.wikisource.org/wiki/Century_Magazine/Volume_76/Issue_4/To_Build_a_Fire" }
+      ]
+    },
+    {
+      "id": "poem-aloud", "title": "Read a poem out loud", "minutes": [5, 10], "type": "Reading", "difficulty": 2, "fit": 9,
+      "suggestions": [
+        { "title": "Jabberwocky", "creator": "Lewis Carroll", "genre": "Nonsense", "dark": false, "url": "https://en.wikisource.org/wiki/Through_the_Looking-Glass,_and_What_Alice_Found_There/Chapter_I", "note": "Near the end of the chapter." },
+        { "title": "The Road Not Taken", "creator": "Robert Frost", "genre": "Reflective", "dark": false, "url": "https://en.wikisource.org/wiki/Mountain_Interval/The_Road_Not_Taken" },
+        { "title": "Ozymandias", "creator": "Percy Bysshe Shelley", "genre": "Ironic", "dark": false, "url": "https://en.wikisource.org/wiki/Ozymandias_(Shelley)" },
+        { "title": "The Raven", "creator": "Edgar Allan Poe", "genre": "Gothic", "dark": true, "url": "https://en.wikisource.org/wiki/The_Raven_and_Other_Poems/The_Raven" }
+      ]
+    },
+    {
+      "id": "new-author", "title": "Read a story by an author new to you", "minutes": [10, 45], "type": "Reading", "difficulty": 2, "fit": 8,
+      "suggestions": [
+        { "title": "The Open Window", "creator": "Saki", "genre": "Comedy", "dark": false, "url": "https://en.wikisource.org/wiki/The_Open_Window_(Saki)" },
+        { "title": "Jeeves Takes Charge", "creator": "P. G. Wodehouse", "genre": "Comedy", "dark": false, "url": "https://en.wikisource.org/wiki/The_Strand_Magazine/Volume_65/Jeeves_Takes_Charge" },
+        { "title": "The Blue Cross", "creator": "G. K. Chesterton", "genre": "Mystery", "dark": false, "url": "https://en.wikisource.org/wiki/The_Innocence_of_Father_Brown/The_Blue_Cross" },
+        { "title": "A Respectable Woman", "creator": "Kate Chopin", "genre": "Romance", "dark": false, "url": "https://en.wikisource.org/wiki/A_Respectable_Woman" },
+        { "title": "Rikki-Tikki-Tavi", "creator": "Rudyard Kipling", "genre": "Adventure", "dark": false, "url": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/%22Rikki-Tikki-Tavi%22" },
+        { "title": "The Star", "creator": "H. G. Wells", "genre": "Science fiction", "dark": false, "url": "https://en.wikisource.org/wiki/Tales_of_Space_and_Time/The_Star" },
+        { "title": "The Masque of the Red Death", "creator": "Edgar Allan Poe", "genre": "Horror", "dark": true, "url": "https://en.wikisource.org/wiki/Poe's_Tales_of_Mystery_and_Imagination/The_Masque_of_the_Red_Death" },
+        { "title": "Story of the Week", "creator": "Library of America", "genre": "Browse more", "dark": false, "url": "https://storyoftheweek.loa.org/" },
+        { "title": "Short Stories bookshelf", "creator": "Project Gutenberg", "genre": "Browse more", "dark": false, "url": "https://www.gutenberg.org/ebooks/bookshelf/634" }
+      ]
+    },
+    {
+      "id": "translated-story", "title": "Read a story translated into English", "minutes": [10, 40], "type": "Reading", "difficulty": 2, "fit": 7,
+      "suggestions": [
+        { "title": "The Emperor’s New Clothes", "creator": "Hans Christian Andersen", "genre": "Fairy tale", "dark": false, "url": "https://en.wikisource.org/wiki/Hans_Andersen's_Fairy_Tales/The_Emperor's_New_Clothes" },
+        { "title": "The Nose", "creator": "Nikolai Gogol", "genre": "Absurd comedy", "dark": false, "url": "https://en.wikisource.org/wiki/The_Nose_(Gogol)" },
+        { "title": "The Lady with the Dog", "creator": "Anton Chekhov", "genre": "Romance", "dark": false, "url": "https://www.gutenberg.org/cache/epub/13415/pg13415-images.html", "note": "First story in the collection." },
+        { "title": "The Necklace", "creator": "Guy de Maupassant", "genre": "Drama", "dark": true, "url": "https://en.wikisource.org/wiki/Stories_by_Foreign_Authors_(French_I)/The_Necklace" }
+      ]
+    },
+    {
+      "id": "new-fairy-tale", "title": "Read a fairy tale you’ve never read", "minutes": [10, 15], "type": "Reading", "difficulty": 1, "fit": 9,
+      "suggestions": [
+        { "title": "The Bremen Town-Musicians", "creator": "Brothers Grimm", "genre": "Comedy", "dark": false, "url": "https://en.wikisource.org/wiki/Grimm's_Household_Tales,_Volume_1/The_Bremen_Town-Musicians" },
+        { "title": "The Selfish Giant", "creator": "Oscar Wilde", "genre": "Heartwarming", "dark": false, "url": "https://en.wikisource.org/wiki/The_Selfish_Giant" },
+        { "title": "The Princess and the Pea", "creator": "Hans Christian Andersen", "genre": "Classic", "dark": false, "url": "https://en.wikisource.org/wiki/Fairy_tales_of_Andersen_(Paull)/The_Princess_and_the_Pea" },
+        { "title": "The Juniper Tree", "creator": "Brothers Grimm", "genre": "Gruesome", "dark": true, "url": "https://en.wikisource.org/wiki/Grimm's_Household_Tales,_Volume_1/The_Juniper-Tree", "note": "Includes the murder of a child." }
+      ]
+    },
+
+    {
+      "id": "whole-album", "title": "Listen to a whole album, start to finish", "minutes": [35, 45], "type": "Music", "difficulty": 1, "fit": 8,
+      "suggestions": [
+        { "title": "Kind of Blue", "creator": "Miles Davis", "genre": "Jazz", "dark": false, "minutes": 45, "url": "https://www.youtube.com/playlist?list=OLAK5uy_mmONSYZrJHWbgB5-b4KKa5onZnHfdj1fc" },
+        { "title": "Pet Sounds", "creator": "The Beach Boys", "genre": "Pop", "dark": false, "minutes": 37, "url": "https://www.youtube.com/playlist?list=OLAK5uy_kSxA3IV3xpP1jCo4iNFKPLcaA8trAJGf0" },
+        { "title": "Rumours", "creator": "Fleetwood Mac", "genre": "Rock", "dark": false, "minutes": 39, "url": "https://www.youtube.com/playlist?list=OLAK5uy_lOWvxbyxSakNJBr3T4taG96SuTihpHGn4" }
+      ]
+    },
+    {
+      "id": "classical-eyes-closed", "title": "Listen to classical music with your eyes closed", "minutes": [5, 20], "type": "Music", "difficulty": 1, "fit": 10,
+      "suggestions": [
+        { "title": "Clair de Lune", "creator": "Claude Debussy", "genre": "Piano", "dark": false, "minutes": 5, "url": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg", "credit": "Performed by Laurens Goedhart, CC BY 3.0" },
+        { "title": "Gymnopédie No. 1", "creator": "Erik Satie", "genre": "Piano", "dark": false, "minutes": 3, "url": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg", "credit": "Recording courtesy of Musopen" },
+        { "title": "Cello Suite No. 1", "creator": "Johann Sebastian Bach", "genre": "Cello", "dark": false, "minutes": 19, "url": "https://www.youtube.com/watch?v=ay2Y_TONYlc" }
+      ]
+    },
+    {
+      "id": "foreign-language-song", "title": "Listen to a song in a language you don’t speak", "minutes": 5, "type": "Music", "difficulty": 1, "fit": 9,
+      "suggestions": [
+        { "title": "Radio Garden", "genre": "Live radio worldwide", "dark": false, "url": "https://radio.garden/" }
+      ]
+    },
+    {
+      "id": "new-genre", "title": "Listen to a genre you’ve never tried", "minutes": 20, "type": "Music", "difficulty": 2, "fit": 8,
+      "suggestions": [
+        { "title": "Musicmap", "genre": "Genre explorer", "dark": false, "url": "https://musicmap.info/" },
+        { "title": "List of music genres and styles", "creator": "Wikipedia", "dark": false, "url": "https://en.wikipedia.org/wiki/List_of_music_genres_and_styles" }
+      ]
+    },
+    {
+      "id": "album-1970s", "title": "Play an album from the 1970s", "minutes": [35, 45], "type": "Music", "difficulty": 1, "fit": 8,
+      "suggestions": [
+        { "title": "Blue", "creator": "Joni Mitchell", "year": 1971, "genre": "Folk", "dark": false, "minutes": 36, "url": "https://www.youtube.com/playlist?list=OLAK5uy_kUVdKbI_qcwvbNBGC4xQ-fvVyk6LDtwcc" },
+        { "title": "Innervisions", "creator": "Stevie Wonder", "year": 1973, "genre": "Soul", "dark": false, "minutes": 44, "url": "https://www.youtube.com/playlist?list=OLAK5uy_nHLp5UzzA9wXa4ViAIGTbeftiRXPGURBM" },
+        { "title": "Exodus", "creator": "Bob Marley & The Wailers", "year": 1977, "genre": "Reggae", "dark": false, "minutes": 37, "url": "https://www.youtube.com/playlist?list=OLAK5uy_lpRDZyfq_SJbFma1WlJIFXBJ-ao6CxrG0" },
+        { "title": "Trans-Europe Express", "creator": "Kraftwerk", "year": 1977, "genre": "Electronic", "dark": false, "minutes": 43, "url": "https://www.youtube.com/playlist?list=OLAK5uy_mkw5lnHV_WtzF65IfSBTHqHcj_bvqiBU0" },
+        { "title": "Rumours", "creator": "Fleetwood Mac", "year": 1977, "genre": "Rock", "dark": false, "minutes": 39, "url": "https://www.youtube.com/playlist?list=OLAK5uy_lOWvxbyxSakNJBr3T4taG96SuTihpHGn4" }
+      ]
+    }
+  ]
+}

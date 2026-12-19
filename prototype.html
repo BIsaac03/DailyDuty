@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Small Thing</title>
+<style>
+  :root { --ink: #20202b; --paper: #fffaf0; --day: #f2b84b; --display: Rockwell, "Roboto Slab", Georgia, serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { display: flex; flex-direction: column; margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--day); color: var(--ink); font: 18px/1.55 "Segoe UI", system-ui, sans-serif; transition: background-color .35s; }
+  button, a { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .preview { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; padding: 6px; background: var(--ink); color: var(--paper); font-size: 13px; }
+  .preview span { margin-right: 6px; }
+  .preview button { min-width: 40px; padding: 5px 6px; border: 1px solid #77778a; border-radius: 4px; background: none; color: inherit; }
+  .preview button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+  .preview button:focus-visible { outline-color: var(--paper); }
+
+  .page { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: 980px; margin: 0 auto; padding: 20px 20px 36px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-bottom: 30px; }
+  .name { font: 700 18px var(--display); }
+  .countdown { font-size: 14px; }
+  .countdown b { font-variant-numeric: tabular-nums; }
+
+  /* A tear-off desk calendar: rings, perforation, one page per day */
+  .sheet { position: relative; flex: 1 0 auto; max-height: 580px; display: flex; flex-direction: column; margin: auto 0; padding-top: 34px;background: var(--paper); border-radius: 6px; }
+  /* "space" repeats only whole tiles, so no ring is clipped. Each tile has a ring in its middle. */
+  .sheet::before { content: ""; position: absolute; top: -16px; left: calc(7% - 18px); right: calc(7% - 18px); height: 32px; background: linear-gradient(90deg, transparent 18px, var(--ink) 18px 26px, transparent 26px) 0 0 / 44px 100% space no-repeat; }
+  .sheet::after { content: ""; position: absolute; top: 28px; left: 0; right: 0; border-top: 2px dashed #d8cfbf; }
+  .sheet.turn { animation: turn .4s ease-out; transform-origin: top; }
+  @keyframes turn { from { transform: perspective(1200px) rotateX(-22deg); opacity: .4; } }
+
+  .stamp { position: absolute; z-index: 1; top: 50px; right: 20px; padding: 0 12px; border: 4px solid #b3261e; color: #b3261e; background: var(--paper); font: 700 26px var(--display); transform: rotate(9deg); }
+
+  /* The task is the focal point; everything else is a small label around it */
+  /* Every row but the title has a fixed height, so the title gets the same space every day */
+  .task { flex: 1 0 auto; display: flex; flex-direction: column; padding: 28px 48px 20px; text-align: center; }
+  .task > :not(.title-space) { flex: none; }
+  .date { height: 24px; margin: 0; font-size: 15px; line-height: 24px; }
+  .title-space { position: relative; flex: 1 0 64px; margin: 28px 0 16px; }
+  /* Absolute, so the text can never resize the calendar. fitTitle() sets the font size. */
+  h1 { position: absolute; top: 50%; left: 0; width: 100%; margin: 0; transform: translateY(-50%); font: 700 48px/1.08 var(--display); text-wrap: balance; }
+  .meta { display: flex; justify-content: center; align-items: center; gap: 10px; height: 34px; font-size: 16px; white-space: nowrap; }
+  .icon { flex: none; width: 30px; height: 30px; fill: var(--day); stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .time { padding: 2px 10px; background: var(--day); border-radius: 4px; font-weight: 600; }
+  .link-row { height: 28px; margin: 4px 0 8px; line-height: 28px; }
+  .link { font-size: 16px; font-weight: 600; text-underline-offset: 3px; }
+  .finish { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #praise { height: 24px; font-size: 15px; line-height: 24px; } /* reserved so clicking Done doesn't shift the task */
+  .finish button { height: 48px; padding: 0 28px; border: 2px solid var(--ink); border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; }
+  .finish button[data-done="true"] { background: none; color: var(--ink); }
+
+  /* Short screens, such as phones held sideways */
+  @media (max-height: 520px) {
+    .page { padding: 6px 20px 8px; }
+    header { margin-bottom: 18px; }
+    .stamp { top: 40px; right: 16px; font-size: 18px; }
+    .task { padding: 8px 32px 6px; }
+    .title-space { flex-basis: 48px; margin: 16px 0 4px; }
+    .link-row { height: 22px; margin: 0 0 2px; line-height: 22px; }
+    .finish { gap: 0; }
+    .finish button { height: 36px; }
+  }
+
+  @media (max-width: 720px) {
+    .preview { flex-wrap: nowrap; gap: 3px; }
+    .preview span { display: none; }
+    .preview button { min-width: 0; flex: 0 1 44px; padding: 5px 0; }
+    .page { padding: 12px 14px 16px; }
+    header { flex-direction: column; align-items: center; margin-bottom: 24px; }
+    .stamp { top: 44px; right: 14px; font-size: 20px; }
+    .task { padding: 52px 14px 12px; } /* top room for the stamp, which would hit the date on narrow screens */
+    .title-space { margin: 12px 0; }
+    .meta { gap: 7px; font-size: 14px; }
+    #praise { height: 36px; font-size: 13px; line-height: 18px; }
+  }
+  /* Narrow and short, such as a small window */
+  @media (max-width: 720px) and (max-height: 520px) {
+    .page { padding: 6px 14px 8px; }
+    header { flex-direction: row; margin-bottom: 18px; }
+    .stamp { top: 38px; font-size: 16px; }
+    .task { padding: 36px 14px 4px; }
+    .title-space { margin: 8px 0 4px; }
+  }
+  @media (min-width: 480px) and (max-width: 720px) and (max-height: 520px) {
+    .task { padding-top: 6px; } /* wide enough for the stamp to sit beside the date */
+    .title-space { margin-top: 20px; } /* keeps a long title clear of the stamp */
+    #praise { height: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body { transition: none; }
+    .sheet.turn { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Prototype only: removed at launch -->
+<nav class="preview" id="preview" aria-label="Preview a sample day"><span>Prototype preview:</span></nav>
+
+<div class="page">
+  <header>
+    <div class="name">One Small Thing</div>
+    <div class="countdown">Next task in <b id="countdown"></b></div>
+  </header>
+
+  <main class="sheet" id="sheet">
+    <div class="stamp" id="stamp" hidden>DONE</div>
+
+    <article class="task">
+      <p class="date" id="date"></p>
+      <div class="title-space" id="title-space"><h1 id="title"></h1></div>
+      <div class="meta">
+        <svg class="icon" id="icon" viewBox="0 0 120 120" aria-hidden="true"></svg>
+        <span id="kind"></span>
+        <span class="time" id="time"></span>
+      </div>
+      <div class="link-row"><a class="link" id="link" target="_blank" rel="noopener"></a></div>
+      <div class="finish">
+        <button id="done" type="button"></button>
+        <span id="praise" role="status"></span>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script>
+const ICONS = {
+  connect: '<path d="M14 24h92v60H58L34 104V84H14z"/><path fill="none" d="M34 46h52M34 62h32"/>',
+  draw: '<path d="M16 18h88v84H16z"/><path fill="none" d="M62 18v30M62 66v36M16 66h22M54 66h8M62 48h14M92 48h12"/>',
+  explore: '<circle cx="60" cy="60" r="46"/><path fill="#fffaf0" d="M80 40 68 68 40 80l12-28z"/>',
+  fort: '<path d="M60 20 108 100H12z"/><path fill="#fffaf0" d="M60 54 82 100H38z"/><path fill="none" d="M60 20V8"/>',
+  listen: '<path fill="none" d="M18 74V58a42 42 0 0 1 84 0v16"/><path d="M14 68h22v36H14zM84 68h22v36H84z"/>',
+  watch: '<path d="M14 46h92v58H14zM14 46l-4-18 88-14 4 18z"/><path fill="none" d="m36 24 12 16M66 19l12 16"/>',
+  read: '<path d="M60 32C44 18 24 18 10 24v70c14-6 34-6 50 8 16-14 36-14 50-8V24c-14-6-34-6-50 8z"/><path fill="none" d="M60 32v70"/>',
+};
+
+// One sample per weekday, Monday first. Step 2 moves task selection to the server.
+const TASKS = [
+  {
+    kind: 'Connect', icon: 'connect', color: '#f49a7c',
+    title: 'Text someone a favorite memory of them',
+    time: '5 minutes',
+  },
+  {
+    kind: 'Draw', icon: 'draw', color: '#86b8e6',
+    title: 'Draw your childhood home from memory',
+    time: '15 minutes',
+  },
+  {
+    kind: 'Explore', icon: 'explore', color: '#8fcb9b',
+    title: 'Take a walk somewhere you’ve never walked',
+    time: '20 minutes',
+  },
+  {
+    kind: 'Make', icon: 'fort', color: '#c3a6e0',
+    title: 'Build a blanket fort',
+    time: '20 minutes',
+  },
+  {
+    kind: 'Listen', icon: 'listen', color: '#f2b84b',
+    title: 'Play the first song you ever loved',
+    time: '5 minutes',
+  },
+  {
+    kind: 'Watch', icon: 'watch', color: '#ee9fb9',
+    title: 'Watch 12 Angry Men (1957)',
+    time: '1 hour 36 minutes',
+  },
+  {
+    kind: 'Read', icon: 'read', color: '#72c5c0',
+    title: 'Read “The Most Dangerous Game”',
+    time: '30–60 minutes',
+    link: ['Read it free', 'https://en.wikisource.org/wiki/O._Henry_Memorial_Award_Prize_Stories_of_1924/The_Most_Dangerous_Game'],
+  },
+];
+
+const DAY_MS = 86400000;
+const $ = (id) => document.getElementById(id);
+const centralFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23',
+});
+
+function centralParts(instant) {
+  return Object.fromEntries(centralFormat.formatToParts(instant).map((p) => [p.type, Number(p.value)]));
+}
+
+// The Central calendar date, stored as UTC midnight so date math ignores the viewer's time zone.
+function centralDate(now) {
+  const { year, month, day } = centralParts(now);
+  return Date.UTC(year, month - 1, day);
+}
+
+// Midnight Central is 05:00 UTC in daylight time and 06:00 UTC in standard time.
+function nextMidnight(now) {
+  const daylight = centralDate(now) + DAY_MS + 5 * 3600000;
+  return centralParts(daylight).hour === 0 ? daylight : daylight + 3600000;
+}
+
+const weekdayIndex = (date) => (new Date(date).getUTCDay() + 6) % 7;
+const dateLabel = (date, options) => new Date(date).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
+
+let today = centralDate(Date.now());
+let selected = today;
+const completed = new Set();
+try { JSON.parse(localStorage.getItem('completed') || '[]').forEach((d) => completed.add(d)); } catch { /* storage unavailable */ }
+
+function renderDone() {
+  const done = completed.has(selected);
+  $('stamp').hidden = !done;
+  $('done').dataset.done = done;
+  $('done').textContent = done ? 'Undo' : 'I did it';
+  $('praise').textContent = done ? 'That’s one good thing today. See you tomorrow.' : '';
+}
+
+// Each screen has one standard size, based only on the space. Titles too long for it shrink to fit.
+function fitTitle() {
+  const space = $('title-space');
+  const title = $('title');
+  const { clientWidth: width, clientHeight: height } = space;
+  // The area limit is roughly the size at which a 40-character title fits.
+  const standard = Math.floor(Math.min(84, width * 0.135, height * 0.4, Math.sqrt(width * height / 34)));
+  let low = 8;
+  let high = standard;
+  while (low < high) {
+    const size = Math.ceil((low + high) / 2);
+    title.style.fontSize = `${size}px`;
+    if (title.offsetHeight <= space.clientHeight && title.scrollWidth <= space.clientWidth) low = size;
+    else high = size - 1;
+  }
+  title.style.fontSize = `${low}px`;
+}
+
+function render() {
+  const index = weekdayIndex(selected);
+  const task = TASKS[index];
+
+  document.body.style.setProperty('--day', task.color);
+  $('date').textContent = dateLabel(selected, { weekday: 'long', month: 'long', day: 'numeric' });
+  $('icon').innerHTML = ICONS[task.icon];
+  for (const field of ['kind', 'title', 'time']) $(field).textContent = task[field];
+
+  $('link').hidden = !task.link;
+  if (task.link) [$('link').textContent, $('link').href] = task.link;
+
+  document.querySelectorAll('#preview button').forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+  renderDone();
+  fitTitle();
+
+  $('sheet').classList.remove('turn');
+  void $('sheet').offsetWidth; // restart the page-turn animation
+  $('sheet').classList.add('turn');
+}
+
+function tick() {
+  const now = Date.now();
+  const date = centralDate(now);
+  if (date !== today) {
+    today = selected = date;
+    render();
+  }
+  const seconds = Math.ceil((nextMidnight(now) - now) / 1000);
+  $('countdown').textContent = [seconds / 3600, (seconds / 60) % 60, seconds % 60]
+    .map((n) => String(Math.floor(n)).padStart(2, '0')).join(':');
+}
+
+['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((label, i) => {
+  const button = Object.assign(document.createElement('button'), { type: 'button', textContent: label });
+  button.onclick = () => {
+    selected = today + (i - weekdayIndex(today)) * DAY_MS;
+    render();
+  };
+  $('preview').append(button);
+});
+
+$('done').onclick = () => {
+  if (completed.has(selected)) completed.delete(selected);
+  else completed.add(selected);
+  try { localStorage.setItem('completed', JSON.stringify([...completed])); } catch { /* storage unavailable */ }
+  renderDone();
+};
+
+render();
+new ResizeObserver(fitTitle).observe($('title-space'));
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
