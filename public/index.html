@@ -106,6 +106,9 @@
     .task { padding: 36px 14px 4px; }
     .title-space { margin: 8px 0 4px; }
   }
+  @media (max-width: 279px) {
+    #praise { font-size: 11px; white-space: nowrap; } /* room for "365-day streak. See you tomorrow." */
+  }
   @media (min-width: 480px) and (max-width: 720px) and (max-height: 520px) {
     .task { padding-top: 6px; } /* wide enough for the stamp to sit beside the date */
     .title-space { margin-top: 20px; } /* keeps a long title clear of the stamp */
@@ -214,6 +217,7 @@ const REFRESH_MS = 10 * 60000;
 const RETRY_MS = 5000;
 const TIMEOUT_MS = 10000;
 const CLOCK_JUMP_MS = 90000; // longer than the once-a-minute timers of a background tab
+const DAY_MS = 86400000; // days are UTC dates here, so none is 23 or 25 hours long
 
 const $ = (id) => document.getElementById(id);
 // Days are 'YYYY-MM-DD', which Date reads as UTC midnight, so the viewer's time zone can't shift them.
@@ -242,13 +246,26 @@ let lastTick = Date.now();
 let requesting = false;
 let completed = readCompleted() ?? new Set();
 
+// Counts back from today, or from yesterday while today can still be done.
+function streakLength(today) {
+  let time = Date.parse(today);
+  if (!completed.has(today)) time -= DAY_MS;
+  let count = 0;
+  while (completed.has(new Date(time).toISOString().slice(0, 10))) {
+    count++;
+    time -= DAY_MS;
+  }
+  return count;
+}
+
 function renderDone() {
   if (!current) return;
   const done = completed.has(current.day);
   $('stamp').hidden = !done;
   $('done').dataset.done = done;
   $('done').textContent = done ? 'Undo' : 'I did it';
-  $('praise').textContent = done ? 'See you tomorrow.' : '';
+  const streak = streakLength(current.day);
+  $('praise').textContent = [streak >= 2 && `${streak}-day streak`, done && 'See you tomorrow.'].filter(Boolean).join('. ');
 }
 
 // Built with textContent, so text from tasks.json is never read as HTML.
