@@ -11,34 +11,40 @@
     "credit": "Attribution the license requires; show it wherever the link is shown."
   },
   "tasks": [
-    { "id": "call-relative", "title": "Call a relative instead of texting", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 7 },
-    { "id": "thank-teacher", "title": "Write a thank-you note to a past teacher", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 8 },
+    { "id": "call-relative", "title": "Call a relative you don’t live with", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 7 },
+    { "id": "thank-teacher", "title": "Write a thank-you note", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 8 },
     { "id": "relative-first-job", "title": "Ask an older relative about their first job", "minutes": 20, "type": "Social", "difficulty": 3, "fit": 6, "fitNote": "Assumes a living older relative; may sting for someone who has lost theirs." },
     { "id": "old-photo-friend", "title": "Send a friend a photo from 5 years ago", "minutes": 5, "type": "Social", "difficulty": 1, "fit": 9 },
+    { "id": "message-admired", "title": "Write a message to someone you admire", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 8 },
     { "id": "neighbor-name", "title": "Learn the name of a neighbor", "minutes": 10, "type": "Social", "difficulty": 4, "fit": 6, "fitNote": "A real hurdle for shy or anxious users." },
     { "id": "postcard", "title": "Mail a postcard to a friend", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 6, "fitNote": "Needs a postcard and a stamp on hand, so many users can't do it the same day." },
-    { "id": "coworker-story", "title": "Ask a coworker how they got into their job", "minutes": 10, "type": "Social", "difficulty": 3, "fit": 6, "fitNote": "Assumes the user has a job and coworkers." },
 
     { "id": "sketch-window", "title": "Sketch the view from your window", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
-    { "id": "blind-contour-hand", "title": "Draw your hand without looking at the paper", "minutes": 10, "type": "Creative", "difficulty": 2, "fit": 10 },
     { "id": "other-hand-portrait", "title": "Draw a self-portrait with your other hand", "minutes": 10, "type": "Creative", "difficulty": 2, "fit": 9 },
     { "id": "neighborhood-map", "title": "Draw a map of your neighborhood from memory", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
-    { "id": "coat-of-arms", "title": "Design your own coat of arms", "minutes": 20, "type": "Creative", "difficulty": 3, "fit": 8 },
     { "id": "imaginary-creature", "title": "Draw an imaginary creature, then name it", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
+    { "id": "redesign-flag", "title": "Redesign your state or national flag", "minutes": 20, "type": "Creative", "difficulty": 2, "fit": 8 },
+    { "id": "design-emoji", "title": "Design an emoji you would use", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
 
     { "id": "new-route-home", "title": "Take a different route home", "minutes": 20, "type": "Exploring", "difficulty": 2, "fit": 9 },
     { "id": "unvisited-shop", "title": "Go into a shop you always walk past", "minutes": 15, "type": "Exploring", "difficulty": 2, "fit": 8 },
     { "id": "lunch-somewhere-new", "title": "Eat lunch somewhere new", "minutes": 30, "type": "Exploring", "difficulty": 2, "fit": 7 },
     { "id": "unnoticed-street", "title": "Find 5 things you’ve never noticed on your street", "minutes": 15, "type": "Exploring", "difficulty": 2, "fit": 10 },
-    { "id": "library-first-pages", "title": "Read the first page of 5 library books", "minutes": 20, "type": "Exploring", "difficulty": 2, "fit": 8 },
-    { "id": "people-watch", "title": "Sit in a park and people-watch", "minutes": 20, "type": "Exploring", "difficulty": 1, "fit": 7 },
+    { "id": "touch-ten-trees", "title": "Touch 10 trees", "minutes": 15, "type": "Exploring", "difficulty": 1, "fit": 8 },
 
     { "id": "new-country-dish", "title": "Cook a dish from a country you’ve never visited", "minutes": 60, "type": "Making", "difficulty": 4, "fit": 7 },
-    { "id": "paper-crane", "title": "Fold a paper crane", "minutes": 10, "type": "Making", "difficulty": 2, "fit": 9 },
+    {
+      "id": "paper-crane", "title": "Fold an origami figure", "minutes": [5, 30], "type": "Making", "difficulty": 2, "fit": 9,
+      "suggestions": [
+        { "title": "Origami Guide", "genre": "Photo tutorials by level", "dark": false, "url": "https://origami.guide/" },
+        { "title": "Origami Way", "genre": "Easy step-by-step models", "dark": false, "url": "https://www.origamiway.com/easy-origami.shtml" }
+      ]
+    },
     { "id": "arrange-flowers", "title": "Arrange flowers or leaves in a glass", "minutes": 10, "type": "Making", "difficulty": 2, "fit": 9 },
     { "id": "playlist-16", "title": "Make a playlist for your 16-year-old self", "minutes": 20, "type": "Making", "difficulty": 2, "fit": 9 },
     { "id": "bake-scratch", "title": "Bake something from scratch", "minutes": 60, "type": "Making", "difficulty": 4, "fit": 7 },
     { "id": "rearrange-shelf", "title": "Rearrange one shelf in your home", "minutes": 15, "type": "Making", "difficulty": 2, "fit": 6, "fitNote": "Can feel like a chore rather than a treat." },
+    { "id": "food-art", "title": "Draw a food using food", "minutes": 20, "type": "Making", "difficulty": 2, "fit": 8 },
 
     { "id": "letter-past-self", "title": "Write a letter to yourself from 10 years ago", "minutes": 20, "type": "Writing", "difficulty": 3, "fit": 8 },
     { "id": "ten-went-right", "title": "List 10 things that went right this year", "minutes": 10, "type": "Writing", "difficulty": 2, "fit": 9 },
@@ -46,18 +52,19 @@
     { "id": "morning-haiku", "title": "Write a haiku about your morning", "minutes": 10, "type": "Writing", "difficulty": 2, "fit": 9 },
     { "id": "perfect-ordinary-day", "title": "Describe your perfect ordinary day", "minutes": 15, "type": "Writing", "difficulty": 2, "fit": 9 },
     { "id": "story-first-page", "title": "Write the first page of a story", "minutes": 20, "type": "Writing", "difficulty": 3, "fit": 8 },
+    { "id": "list-colors", "title": "List as many colors as you can think of", "minutes": 10, "type": "Writing", "difficulty": 1, "fit": 8 },
+    { "id": "new-word", "title": "Create a new word and define it", "minutes": 10, "type": "Writing", "difficulty": 2, "fit": 9 },
 
     { "id": "dance-three-songs", "title": "Dance alone to three songs", "minutes": 10, "type": "Physical", "difficulty": 2, "fit": 9 },
     { "id": "walk-no-headphones", "title": "Walk 20 minutes without headphones", "minutes": 20, "type": "Physical", "difficulty": 2, "fit": 9 },
     { "id": "beginner-yoga", "title": "Try a beginner yoga video", "minutes": 20, "type": "Physical", "difficulty": 3, "fit": 8 },
-    { "id": "stretch-one-song", "title": "Stretch for one full song", "minutes": 5, "type": "Physical", "difficulty": 1, "fit": 9 },
+    { "id": "stretch-one-song", "title": "Stretch for 5 minutes", "minutes": 5, "type": "Physical", "difficulty": 1, "fit": 9 },
 
-    { "id": "phone-free-meal", "title": "Eat a meal without your phone", "minutes": 20, "type": "Mindfulness", "difficulty": 2, "fit": 9 },
     { "id": "do-nothing", "title": "Spend 10 minutes doing nothing at all", "minutes": 10, "type": "Mindfulness", "difficulty": 2, "fit": 9 },
-    { "id": "name-every-sound", "title": "Close your eyes and name every sound", "minutes": 5, "type": "Mindfulness", "difficulty": 1, "fit": 10 },
     { "id": "shades-of-green", "title": "Find 10 shades of green outside", "minutes": 10, "type": "Mindfulness", "difficulty": 2, "fit": 6, "fitNote": "Hard in winter or in dense cities." },
-    { "id": "slow-tea", "title": "Make a cup of tea and drink it slowly", "minutes": 10, "type": "Mindfulness", "difficulty": 1, "fit": 9 },
-    { "id": "phone-free-sunset", "title": "Watch the sunset without your phone", "minutes": 20, "type": "Mindfulness", "difficulty": 1, "fit": 7 },
+    { "id": "bubble-bath", "title": "Take a bubble bath", "minutes": 30, "type": "Mindfulness", "difficulty": 2, "fit": 6, "fitNote": "Needs a bathtub and bubble bath." },
+    { "id": "uninstall-apps", "title": "Uninstall 5 apps", "minutes": 10, "type": "Mindfulness", "difficulty": 1, "fit": 8 },
+    { "id": "dark-shower", "title": "Shower in the dark", "minutes": 15, "type": "Mindfulness", "difficulty": 2, "fit": 6, "fitNote": "Risk of slipping in the dark." },
 
     { "id": "card-trick", "title": "Learn a card trick", "minutes": 20, "type": "Learning", "difficulty": 3, "fit": 8 },
     { "id": "new-knot", "title": "Learn to tie a new knot", "minutes": 10, "type": "Learning", "difficulty": 2, "fit": 8 },
@@ -66,10 +73,9 @@
     { "id": "town-name", "title": "Learn how your town got its name", "minutes": 10, "type": "Learning", "difficulty": 1, "fit": 8 },
     { "id": "thank-you-languages", "title": "Learn “thank you” in 5 languages", "minutes": 10, "type": "Learning", "difficulty": 2, "fit": 8 },
 
-    { "id": "kind-note-stranger", "title": "Leave a kind note for a stranger to find", "minutes": 5, "type": "Giving", "difficulty": 2, "fit": 9 },
+    { "id": "kind-note-stranger", "title": "Leave a kind note for a stranger", "minutes": 5, "type": "Giving", "difficulty": 2, "fit": 9 },
     { "id": "litter-one-block", "title": "Pick up litter along one block", "minutes": 15, "type": "Giving", "difficulty": 3, "fit": 7 },
     { "id": "small-business-review", "title": "Write a review for a small business you love", "minutes": 5, "type": "Giving", "difficulty": 1, "fit": 8 },
-    { "id": "donate-clothes", "title": "Donate a bag of clothes you don’t wear", "minutes": 30, "type": "Giving", "difficulty": 3, "fit": 6, "fitNote": "More errand than break; needs a drop-off point nearby." },
 
     {
       "id": "silent-film", "title": "Watch a silent film", "minutes": [15, 80], "type": "Film", "difficulty": 2, "fit": 8,
@@ -169,14 +175,6 @@
     },
 
     {
-      "id": "whole-album", "title": "Listen to a whole album, start to finish", "minutes": [35, 45], "type": "Music", "difficulty": 1, "fit": 8,
-      "suggestions": [
-        { "title": "Kind of Blue", "creator": "Miles Davis", "genre": "Jazz", "dark": false, "minutes": 45, "url": "https://www.youtube.com/playlist?list=OLAK5uy_mmONSYZrJHWbgB5-b4KKa5onZnHfdj1fc" },
-        { "title": "Pet Sounds", "creator": "The Beach Boys", "genre": "Pop", "dark": false, "minutes": 37, "url": "https://www.youtube.com/playlist?list=OLAK5uy_kSxA3IV3xpP1jCo4iNFKPLcaA8trAJGf0" },
-        { "title": "Rumours", "creator": "Fleetwood Mac", "genre": "Rock", "dark": false, "minutes": 39, "url": "https://www.youtube.com/playlist?list=OLAK5uy_lOWvxbyxSakNJBr3T4taG96SuTihpHGn4" }
-      ]
-    },
-    {
       "id": "classical-eyes-closed", "title": "Listen to classical music with your eyes closed", "minutes": [5, 20], "type": "Music", "difficulty": 1, "fit": 10,
       "suggestions": [
         { "title": "Clair de Lune", "creator": "Claude Debussy", "genre": "Piano", "dark": false, "minutes": 5, "url": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg", "credit": "Performed by Laurens Goedhart, CC BY 3.0" },
@@ -191,7 +189,7 @@
       ]
     },
     {
-      "id": "new-genre", "title": "Listen to a genre you’ve never tried", "minutes": 20, "type": "Music", "difficulty": 2, "fit": 8,
+      "id": "new-genre", "title": "Listen to a song from a new genre", "minutes": 5, "type": "Music", "difficulty": 2, "fit": 8,
       "suggestions": [
         { "title": "Musicmap", "genre": "Genre explorer", "dark": false, "url": "https://musicmap.info/" },
         { "title": "List of music genres and styles", "creator": "Wikipedia", "dark": false, "url": "https://en.wikipedia.org/wiki/List_of_music_genres_and_styles" }
