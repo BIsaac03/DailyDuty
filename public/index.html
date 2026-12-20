@@ -15,10 +15,19 @@
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
   .page { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: 980px; margin: 0 auto; padding: 20px 20px 36px; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-bottom: 30px; }
-  .name { font: 700 18px var(--display); }
-  .countdown { font-size: 14px; }
-  .countdown b { font-variant-numeric: tabular-nums; }
+  /* Top-left corner of the calendar: the streak flame with the time to the next task under it */
+  .status { position: absolute; z-index: 1; top: 40px; left: 20px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .countdown { font-size: 14px; font-weight: 700; line-height: 18px; font-variant-numeric: tabular-nums; }
+
+  /* The streak count sits over a flame: white until today's task is done, then red */
+  .streak { position: relative; width: 68px; height: 82px; }
+  .streak svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+  .streak .red { display: none; fill: #c62118; }
+  .streak b { position: absolute; top: 64%; left: 0; width: 100%; transform: translateY(-50%); font: 700 26px/1 var(--display); text-align: center; font-variant-numeric: tabular-nums; display: grid; }
+  /* While the number rolls, the old and new ones share this spot, turning around the same axle */
+  .streak b span { grid-area: 1 / 1; transform-origin: 50% 50% -.7em; backface-visibility: hidden; }
+  .streak[data-done="true"] .red { display: block; }
+  .streak[data-done="true"] b { color: #fff; }
 
   /* A tear-off desk calendar: rings, perforation, one page per day */
   .sheet { position: relative; flex: 1 0 auto; max-height: 580px; display: flex; flex-direction: column; margin: auto 0; padding-top: 34px;background: var(--paper); border-radius: 6px; }
@@ -28,14 +37,15 @@
   .sheet.turn { animation: turn .4s ease-out; transform-origin: top; }
   @keyframes turn { from { transform: perspective(1200px) rotateX(-22deg); opacity: .4; } }
 
-  .stamp { position: absolute; z-index: 1; top: 50px; right: 20px; padding: 0 12px; border: 4px solid #b3261e; color: #b3261e; background: var(--paper); font: 700 26px var(--display); transform: rotate(9deg); }
+  /* Rubber-stamped across the middle of the task. See-through, so the task can still be read. */
+  .stamp { position: absolute; z-index: 1; top: 50%; left: 50%; padding: 0 .25em; border: .09em solid #b3261e; border-radius: .08em; color: #b3261e; font: 700 clamp(40px, min(20vw, 15vh), 144px)/1.25 var(--display); opacity: .75; transform: translate(-50%, -50%) rotate(-12deg); pointer-events: none; }
 
   /* The task is the focal point; everything else is a small label around it */
   /* Every row but the title has a fixed height, so the title gets the same space every day */
   .task { flex: 1 0 auto; display: flex; flex-direction: column; padding: 28px 48px 20px; text-align: center; }
   .task > :not(.title-space) { flex: none; }
   .date { height: 24px; margin: 0; font-size: 15px; line-height: 24px; }
-  .title-space { position: relative; flex: 1 0 64px; margin: 28px 0 16px; }
+  .title-space { position: relative; flex: 1 0 64px; margin: 60px 0 16px; } /* the top margin clears the flame and timer */
   /* Absolute, so the text can never resize the calendar. fitTitle() sets the font size. */
   h1 { position: absolute; top: 50%; left: 0; width: 100%; margin: 0; transform: translateY(-50%); font: 700 48px/1.08 var(--display); text-wrap: balance; }
   .meta { display: flex; justify-content: center; align-items: center; gap: 10px; height: 52px; font-size: 16px; white-space: nowrap; }
@@ -45,11 +55,10 @@
   .link-row { height: 28px; margin: 4px 0 8px; line-height: 28px; }
   .ask { height: 100%; min-height: 24px; padding: 0 6px; border: 0; background: none; font-size: 16px; font-weight: 600; line-height: 1; text-decoration: underline; text-underline-offset: 3px; vertical-align: top; }
   .finish { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  #praise { height: 24px; font-size: 15px; line-height: 24px; } /* reserved so clicking Done doesn't shift the task */
   .finish button { height: 48px; padding: 0 28px; border: 2px solid var(--ink); border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; }
   .finish button[data-done="true"] { background: none; color: var(--ink); }
   /* Until the first task arrives. The rows keep their space, so nothing moves when it does. */
-  .loading .countdown, .loading .meta, .loading .finish { visibility: hidden; }
+  .loading .streak, .loading .countdown, .loading .meta, .loading .finish { visibility: hidden; }
   body.loading { transition: none; }
 
   /* Opened only when the visitor asks. Scrolls inside itself when the list is long. */
@@ -79,39 +88,43 @@
 
   /* Short screens, such as phones held sideways */
   @media (max-height: 520px) {
-    .page { padding: 6px 20px 8px; }
-    header { margin-bottom: 18px; }
-    .stamp { top: 40px; right: 16px; font-size: 18px; }
+    .page { padding: 18px 20px 8px; }
+    .status { top: 36px; left: 12px; gap: 0; }
+    .streak { width: 40px; height: 48px; }
+    .streak b { font-size: 16px; }
     .task { padding: 8px 32px 6px; }
-    .title-space { flex-basis: 48px; margin: 16px 0 4px; }
+    .title-space { flex-basis: 48px; margin: 36px 0 4px; }
     .link-row { height: 22px; margin: 0 0 2px; line-height: 22px; }
     .finish { gap: 0; }
     .finish button { height: 36px; }
   }
 
   @media (max-width: 720px) {
-    .page { padding: 12px 14px 16px; }
-    header { flex-direction: column; align-items: center; margin-bottom: 24px; }
-    .stamp { top: 44px; right: 14px; font-size: 20px; }
-    .task { padding: 52px 14px 12px; } /* top room for the stamp, which would hit the date on narrow screens */
-    .title-space { margin: 12px 0; }
+    .page { padding: 20px 14px 16px; }
+    .status { left: 10px; }
+    .streak { width: 48px; height: 58px; }
+    .streak b { font-size: 20px; }
+    .task { padding: 52px 14px 12px; } /* extra top room on narrow screens, next to the flame */
+    .title-space { margin: 16px 0 12px; }
     .meta { gap: 7px; font-size: 14px; }
-    #praise { height: 18px; font-size: 13px; line-height: 18px; }
   }
   /* Narrow and short, such as a small window */
   @media (max-width: 720px) and (max-height: 520px) {
-    .page { padding: 6px 14px 8px; }
-    header { flex-direction: row; margin-bottom: 18px; }
-    .stamp { top: 38px; font-size: 16px; }
+    .page { padding: 18px 14px 8px; }
+    .status { top: 36px; }
+    .streak { width: 40px; height: 48px; }
+    .streak b { font-size: 16px; }
     .task { padding: 36px 14px 4px; }
-    .title-space { margin: 8px 0 4px; }
+    .title-space { margin: 16px 0 4px; }
   }
-  @media (max-width: 279px) {
-    #praise { font-size: 11px; white-space: nowrap; } /* room for "365-day streak. See you tomorrow." */
+  @media (max-width: 359px) {
+    .streak { width: 40px; height: 48px; } /* keeps the flame clear of the date */
+    .streak b { font-size: 16px; }
+    .countdown { font-size: 12px; }
   }
   @media (min-width: 480px) and (max-width: 720px) and (max-height: 520px) {
-    .task { padding-top: 6px; } /* wide enough for the stamp to sit beside the date */
-    .title-space { margin-top: 20px; } /* keeps a long title clear of the stamp */
+    .task { padding-top: 6px; } /* wide enough for the flame to sit beside the date */
+    .title-space { margin-top: 36px; } /* keeps a long title clear of the flame and timer */
   }
   @media (prefers-reduced-motion: reduce) {
     body { transition: none; }
@@ -123,17 +136,19 @@
 <noscript><p>JavaScript required.</p></noscript>
 
 <div class="page">
-  <header>
-    <div class="name">One Small Thing</div>
-    <div class="countdown">Next task in <b id="countdown"></b></div>
-  </header>
-
   <main class="sheet" id="sheet">
-    <div class="stamp" id="stamp" hidden>DONE</div>
+    <div class="status">
+      <div class="streak" id="streak" role="img">
+        <svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4C56 24 68 32 74 46C76 40 77 34 76 28C88 42 95 62 95 80C95 102 75 116 50 116S5 102 5 80C5 62 12 42 24 28C23 34 24 40 26 46C32 32 44 24 50 4z"/></svg>
+        <svg class="red" id="flame-red" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4C56 24 68 32 74 46C76 40 77 34 76 28C88 42 95 62 95 80C95 102 75 116 50 116S5 102 5 80C5 62 12 42 24 28C23 34 24 40 26 46C32 32 44 24 50 4z"/></svg>
+        <b id="streak-count" aria-hidden="true"></b>
+      </div>
+      <div class="countdown" id="countdown" title="Time until the next task"></div>
+    </div>
 
     <article class="task">
       <p class="date" id="date"></p>
-      <div class="title-space" id="title-space"><h1 id="title" aria-live="polite">Loading…</h1></div>
+      <div class="title-space" id="title-space"><h1 id="title" aria-live="polite">Loading…</h1><div class="stamp" id="stamp" hidden>DONE</div></div>
       <div class="meta">
         <span class="category">
           <svg class="icon" id="icon" viewBox="0 0 120 120" aria-hidden="true" hidden></svg>
@@ -144,7 +159,6 @@
       <div class="link-row"><button class="ask" id="ask" type="button" aria-haspopup="dialog" hidden>Need a suggestion?</button></div>
       <div class="finish">
         <button id="done" type="button"></button>
-        <span id="praise" role="status"></span>
       </div>
     </article>
   </main>
@@ -265,7 +279,39 @@ function renderDone() {
   $('done').dataset.done = done;
   $('done').textContent = done ? 'Undo' : 'I did it';
   const streak = streakLength(current.day);
-  $('praise').textContent = [streak >= 2 && `${streak}-day streak`, done && 'See you tomorrow.'].filter(Boolean).join('. ');
+  const reminder = `${streak}-day streak. ${done ? 'Done for today.' : 'Today’s task is not done yet.'}`;
+  $('streak').dataset.done = done;
+  $('streak').title = reminder;
+  $('streak').setAttribute('aria-label', reminder);
+  $('streak-count').textContent = streak;
+}
+
+// Clip shapes for the rising red, from empty to full. The top edge is a soft wave that drifts
+// sideways. The climb (112) outweighs the wave (8), so no point on the edge ever moves back down.
+const RISE = Array.from({ length: 13 }, (_, step) => {
+  const p = step / 12;
+  const edge = Array.from({ length: 26 }, (_, i) => {
+    const x = i / 25;
+    const height = 112 * p + 8 * Math.sin(Math.PI * p) * Math.sin(2 * Math.PI * (1.3 * x - 0.8 * p));
+    return `${x * 100}% ${Math.min(100, Math.max(0, 100 - height)).toFixed(2)}%`;
+  });
+  return `polygon(${edge.join(', ')}, 100% 100%, 0% 100%)`;
+});
+
+// Only for a click on "I did it": red rises up the flame and the number turns over like a lock wheel.
+// It plays even with reduced motion on, by choice.
+function animateStreak(from, to) {
+  $('flame-red').animate({ clipPath: RISE }, { duration: 650, easing: 'ease-in-out' });
+  // The number stays dark until the red has risen behind it.
+  const count = $('streak-count');
+  const ink = getComputedStyle(document.body).color;
+  count.animate({ color: [ink, '#fff'] }, { duration: 100, delay: 240, fill: 'backwards' });
+
+  const [before, after] = [from, to].map((n) => Object.assign(document.createElement('span'), { textContent: n }));
+  count.replaceChildren(before, after);
+  const roll = { duration: 500, delay: 170, easing: 'cubic-bezier(.45, 0, .25, 1.35)', fill: 'both' };
+  before.animate({ transform: ['rotateX(0deg)', 'rotateX(100deg)'], opacity: [1, 0] }, roll);
+  after.animate({ transform: ['rotateX(-100deg)', 'rotateX(0deg)'], opacity: [0, 1] }, roll);
 }
 
 // Built with textContent, so text from tasks.json is never read as HTML.
@@ -393,10 +439,13 @@ function tick() {
 }
 
 $('done').onclick = () => {
-  if (completed.has(current.day)) completed.delete(current.day);
-  else completed.add(current.day);
+  const marking = !completed.has(current.day);
+  const before = streakLength(current.day);
+  if (marking) completed.add(current.day);
+  else completed.delete(current.day);
   try { localStorage.setItem('completed', JSON.stringify([...completed])); } catch { /* storage unavailable */ }
   renderDone();
+  if (marking) animateStreak(before, streakLength(current.day));
 };
 
 $('ask').onclick = () => {
