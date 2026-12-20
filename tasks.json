@@ -3,7 +3,7 @@
     "id": "Stable identifier for the task.",
     "title": "Shown to the user. Must make sense on its own.",
     "minutes": "Estimated minutes to complete: a number, or [min, max] when it depends on what the user picks. Never over 90.",
-    "type": "Social, Creative, Exploring, Making, Writing, Physical, Mindfulness, Learning, Giving, Film, Reading or Music.",
+    "type": "Social, Creative, Exploring, Making, Writing, Physical, Mindfulness, Learning, Giving, Film, Reading, Music or Upkeep (not always enjoyable, but good for mental health in the long run).",
     "difficulty": "How much the user has to put in (effort, preparation, social nerve): 1 easiest to 5 hardest.",
     "fit": "How well the task fits the site's goal of mental well-being through novelty and small breaks in routine: 1 sticks out or could do harm, 10 seamless.",
     "fitNote": "Why, when fit is below 7.",
@@ -13,26 +13,27 @@
   "tasks": [
     { "id": "call-relative", "title": "Call a relative you don’t live with", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 7 },
     { "id": "thank-teacher", "title": "Write a thank-you note", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 8 },
-    { "id": "relative-first-job", "title": "Ask an older relative about their first job", "minutes": 20, "type": "Social", "difficulty": 3, "fit": 6, "fitNote": "Assumes a living older relative; may sting for someone who has lost theirs." },
-    { "id": "old-photo-friend", "title": "Send a friend a photo from 5 years ago", "minutes": 5, "type": "Social", "difficulty": 1, "fit": 9 },
+    { "id": "old-photo-friend", "title": "Send a friend an old photo", "minutes": 5, "type": "Social", "difficulty": 1, "fit": 9 },
     { "id": "message-admired", "title": "Write a message to someone you admire", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 8 },
-    { "id": "neighbor-name", "title": "Learn the name of a neighbor", "minutes": 10, "type": "Social", "difficulty": 4, "fit": 6, "fitNote": "A real hurdle for shy or anxious users." },
-    { "id": "postcard", "title": "Mail a postcard to a friend", "minutes": 15, "type": "Social", "difficulty": 3, "fit": 6, "fitNote": "Needs a postcard and a stamp on hand, so many users can't do it the same day." },
+    { "id": "text-old-friend", "title": "Text a friend you haven’t talked to in a while", "minutes": 5, "type": "Social", "difficulty": 2, "fit": 9 },
+    { "id": "neighbor-name", "title": "Learn something about a stranger", "minutes": 10, "type": "Social", "difficulty": 4, "fit": 6, "fitNote": "A real hurdle for shy or anxious users." },
 
     { "id": "sketch-window", "title": "Sketch the view from your window", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
-    { "id": "other-hand-portrait", "title": "Draw a self-portrait with your other hand", "minutes": 10, "type": "Creative", "difficulty": 2, "fit": 9 },
-    { "id": "neighborhood-map", "title": "Draw a map of your neighborhood from memory", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
+    { "id": "neighborhood-map", "title": "Draw the outline of your country from memory", "minutes": 10, "type": "Creative", "difficulty": 2, "fit": 9 },
     { "id": "imaginary-creature", "title": "Draw an imaginary creature, then name it", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
     { "id": "redesign-flag", "title": "Redesign your state or national flag", "minutes": 20, "type": "Creative", "difficulty": 2, "fit": 8 },
     { "id": "design-emoji", "title": "Design an emoji you would use", "minutes": 15, "type": "Creative", "difficulty": 2, "fit": 9 },
+    { "id": "new-outfit", "title": "Wear clothes you’ve never worn together", "minutes": 10, "type": "Creative", "difficulty": 2, "fit": 9 },
 
-    { "id": "new-route-home", "title": "Take a different route home", "minutes": 20, "type": "Exploring", "difficulty": 2, "fit": 9 },
+    { "id": "new-route-home", "title": "Walk a path you’ve never walked before", "minutes": 20, "type": "Exploring", "difficulty": 2, "fit": 9 },
     { "id": "unvisited-shop", "title": "Go into a shop you always walk past", "minutes": 15, "type": "Exploring", "difficulty": 2, "fit": 8 },
     { "id": "lunch-somewhere-new", "title": "Eat lunch somewhere new", "minutes": 30, "type": "Exploring", "difficulty": 2, "fit": 7 },
-    { "id": "unnoticed-street", "title": "Find 5 things you’ve never noticed on your street", "minutes": 15, "type": "Exploring", "difficulty": 2, "fit": 10 },
+    { "id": "unnoticed-street", "title": "Find 5 things you’ve never noticed", "minutes": 15, "type": "Exploring", "difficulty": 2, "fit": 10 },
     { "id": "touch-ten-trees", "title": "Touch 10 trees", "minutes": 15, "type": "Exploring", "difficulty": 1, "fit": 8 },
+    { "id": "photograph-bird", "title": "Photograph a bird", "minutes": 15, "type": "Exploring", "difficulty": 2, "fit": 8 },
+    { "id": "rainbow-food", "title": "Eat something of every color in the rainbow", "minutes": 30, "type": "Exploring", "difficulty": 3, "fit": 6, "fitNote": "May need a trip to the store." },
 
-    { "id": "new-country-dish", "title": "Cook a dish from a country you’ve never visited", "minutes": 60, "type": "Making", "difficulty": 4, "fit": 7 },
+    { "id": "new-country-dish", "title": "Cook a new meal", "minutes": 60, "type": "Making", "difficulty": 4, "fit": 7 },
     {
       "id": "paper-crane", "title": "Fold an origami figure", "minutes": [5, 30], "type": "Making", "difficulty": 2, "fit": 9,
       "suggestions": [
@@ -40,38 +41,32 @@
         { "title": "Origami Way", "genre": "Easy step-by-step models", "dark": false, "url": "https://www.origamiway.com/easy-origami.shtml" }
       ]
     },
-    { "id": "arrange-flowers", "title": "Arrange flowers or leaves in a glass", "minutes": 10, "type": "Making", "difficulty": 2, "fit": 9 },
-    { "id": "playlist-16", "title": "Make a playlist for your 16-year-old self", "minutes": 20, "type": "Making", "difficulty": 2, "fit": 9 },
-    { "id": "bake-scratch", "title": "Bake something from scratch", "minutes": 60, "type": "Making", "difficulty": 4, "fit": 7 },
-    { "id": "rearrange-shelf", "title": "Rearrange one shelf in your home", "minutes": 15, "type": "Making", "difficulty": 2, "fit": 6, "fitNote": "Can feel like a chore rather than a treat." },
+    { "id": "rearrange-shelf", "title": "Rearrange one shelf in your home", "minutes": 15, "type": "Upkeep", "difficulty": 2, "fit": 6, "fitNote": "Can feel like a chore rather than a treat." },
+    { "id": "sort-pile", "title": "Sort a pile of something", "minutes": 15, "type": "Upkeep", "difficulty": 2, "fit": 7 },
     { "id": "food-art", "title": "Draw a food using food", "minutes": 20, "type": "Making", "difficulty": 2, "fit": 8 },
+    { "id": "clean-fridge", "title": "Clean out your fridge", "minutes": 20, "type": "Upkeep", "difficulty": 2, "fit": 5, "fitNote": "More chore than treat." },
 
-    { "id": "letter-past-self", "title": "Write a letter to yourself from 10 years ago", "minutes": 20, "type": "Writing", "difficulty": 3, "fit": 8 },
+    { "id": "letter-past-self", "title": "Write a letter to your younger self", "minutes": 20, "type": "Writing", "difficulty": 3, "fit": 8 },
     { "id": "ten-went-right", "title": "List 10 things that went right this year", "minutes": 10, "type": "Writing", "difficulty": 2, "fit": 9 },
-    { "id": "six-word-memoir", "title": "Write a six-word memoir", "minutes": 5, "type": "Writing", "difficulty": 2, "fit": 9 },
-    { "id": "morning-haiku", "title": "Write a haiku about your morning", "minutes": 10, "type": "Writing", "difficulty": 2, "fit": 9 },
-    { "id": "perfect-ordinary-day", "title": "Describe your perfect ordinary day", "minutes": 15, "type": "Writing", "difficulty": 2, "fit": 9 },
     { "id": "story-first-page", "title": "Write the first page of a story", "minutes": 20, "type": "Writing", "difficulty": 3, "fit": 8 },
     { "id": "list-colors", "title": "List as many colors as you can think of", "minutes": 10, "type": "Writing", "difficulty": 1, "fit": 8 },
     { "id": "new-word", "title": "Create a new word and define it", "minutes": 10, "type": "Writing", "difficulty": 2, "fit": 9 },
 
-    { "id": "dance-three-songs", "title": "Dance alone to three songs", "minutes": 10, "type": "Physical", "difficulty": 2, "fit": 9 },
-    { "id": "walk-no-headphones", "title": "Walk 20 minutes without headphones", "minutes": 20, "type": "Physical", "difficulty": 2, "fit": 9 },
+    { "id": "dance-three-songs", "title": "Learn a new dance", "minutes": 20, "type": "Physical", "difficulty": 3, "fit": 9 },
     { "id": "beginner-yoga", "title": "Try a beginner yoga video", "minutes": 20, "type": "Physical", "difficulty": 3, "fit": 8 },
     { "id": "stretch-one-song", "title": "Stretch for 5 minutes", "minutes": 5, "type": "Physical", "difficulty": 1, "fit": 9 },
 
     { "id": "do-nothing", "title": "Spend 10 minutes doing nothing at all", "minutes": 10, "type": "Mindfulness", "difficulty": 2, "fit": 9 },
-    { "id": "shades-of-green", "title": "Find 10 shades of green outside", "minutes": 10, "type": "Mindfulness", "difficulty": 2, "fit": 6, "fitNote": "Hard in winter or in dense cities." },
     { "id": "bubble-bath", "title": "Take a bubble bath", "minutes": 30, "type": "Mindfulness", "difficulty": 2, "fit": 6, "fitNote": "Needs a bathtub and bubble bath." },
-    { "id": "uninstall-apps", "title": "Uninstall 5 apps", "minutes": 10, "type": "Mindfulness", "difficulty": 1, "fit": 8 },
+    { "id": "uninstall-apps", "title": "Uninstall 5 apps", "minutes": 10, "type": "Upkeep", "difficulty": 1, "fit": 8 },
     { "id": "dark-shower", "title": "Shower in the dark", "minutes": 15, "type": "Mindfulness", "difficulty": 2, "fit": 6, "fitNote": "Risk of slipping in the dark." },
 
     { "id": "card-trick", "title": "Learn a card trick", "minutes": 20, "type": "Learning", "difficulty": 3, "fit": 8 },
     { "id": "new-knot", "title": "Learn to tie a new knot", "minutes": 10, "type": "Learning", "difficulty": 2, "fit": 8 },
-    { "id": "memorize-poem", "title": "Memorize a short poem", "minutes": 15, "type": "Learning", "difficulty": 3, "fit": 8 },
-    { "id": "identify-tree", "title": "Identify one tree on your street", "minutes": 15, "type": "Learning", "difficulty": 2, "fit": 7 },
-    { "id": "town-name", "title": "Learn how your town got its name", "minutes": 10, "type": "Learning", "difficulty": 1, "fit": 8 },
+    { "id": "identify-tree", "title": "Identify 3 plants", "minutes": 15, "type": "Learning", "difficulty": 2, "fit": 7 },
     { "id": "thank-you-languages", "title": "Learn “thank you” in 5 languages", "minutes": 10, "type": "Learning", "difficulty": 2, "fit": 8 },
+    { "id": "research-animal", "title": "Research an animal that fascinates you", "minutes": 20, "type": "Learning", "difficulty": 1, "fit": 9 },
+    { "id": "multiply-by-hand", "title": "Multiply 347 × 286 by hand", "minutes": 10, "type": "Learning", "difficulty": 2, "fit": 7 },
 
     { "id": "kind-note-stranger", "title": "Leave a kind note for a stranger", "minutes": 5, "type": "Giving", "difficulty": 2, "fit": 9 },
     { "id": "litter-one-block", "title": "Pick up litter along one block", "minutes": 15, "type": "Giving", "difficulty": 3, "fit": 7 },
@@ -133,12 +128,11 @@
       ]
     },
     {
-      "id": "poem-aloud", "title": "Read a poem out loud", "minutes": [5, 10], "type": "Reading", "difficulty": 2, "fit": 9,
+      "id": "poem-aloud", "title": "Memorize a poem", "minutes": [10, 20], "type": "Reading", "difficulty": 3, "fit": 9,
       "suggestions": [
         { "title": "Jabberwocky", "creator": "Lewis Carroll", "genre": "Nonsense", "dark": false, "url": "https://en.wikisource.org/wiki/Through_the_Looking-Glass,_and_What_Alice_Found_There/Chapter_I", "note": "Near the end of the chapter." },
         { "title": "The Road Not Taken", "creator": "Robert Frost", "genre": "Reflective", "dark": false, "url": "https://en.wikisource.org/wiki/Mountain_Interval/The_Road_Not_Taken" },
-        { "title": "Ozymandias", "creator": "Percy Bysshe Shelley", "genre": "Ironic", "dark": false, "url": "https://en.wikisource.org/wiki/Ozymandias_(Shelley)" },
-        { "title": "The Raven", "creator": "Edgar Allan Poe", "genre": "Gothic", "dark": true, "url": "https://en.wikisource.org/wiki/The_Raven_and_Other_Poems/The_Raven" }
+        { "title": "Ozymandias", "creator": "Percy Bysshe Shelley", "genre": "Ironic", "dark": false, "url": "https://en.wikisource.org/wiki/Ozymandias_(Shelley)" }
       ]
     },
     {
@@ -196,13 +190,13 @@
       ]
     },
     {
-      "id": "album-1970s", "title": "Play an album from the 1970s", "minutes": [35, 45], "type": "Music", "difficulty": 1, "fit": 8,
+      "id": "album-1970s", "title": "Play a song from the 1970s", "minutes": 5, "type": "Music", "difficulty": 1, "fit": 8,
       "suggestions": [
-        { "title": "Blue", "creator": "Joni Mitchell", "year": 1971, "genre": "Folk", "dark": false, "minutes": 36, "url": "https://www.youtube.com/playlist?list=OLAK5uy_kUVdKbI_qcwvbNBGC4xQ-fvVyk6LDtwcc" },
-        { "title": "Innervisions", "creator": "Stevie Wonder", "year": 1973, "genre": "Soul", "dark": false, "minutes": 44, "url": "https://www.youtube.com/playlist?list=OLAK5uy_nHLp5UzzA9wXa4ViAIGTbeftiRXPGURBM" },
-        { "title": "Exodus", "creator": "Bob Marley & The Wailers", "year": 1977, "genre": "Reggae", "dark": false, "minutes": 37, "url": "https://www.youtube.com/playlist?list=OLAK5uy_lpRDZyfq_SJbFma1WlJIFXBJ-ao6CxrG0" },
-        { "title": "Trans-Europe Express", "creator": "Kraftwerk", "year": 1977, "genre": "Electronic", "dark": false, "minutes": 43, "url": "https://www.youtube.com/playlist?list=OLAK5uy_mkw5lnHV_WtzF65IfSBTHqHcj_bvqiBU0" },
-        { "title": "Rumours", "creator": "Fleetwood Mac", "year": 1977, "genre": "Rock", "dark": false, "minutes": 39, "url": "https://www.youtube.com/playlist?list=OLAK5uy_lOWvxbyxSakNJBr3T4taG96SuTihpHGn4" }
+        { "title": "A Case of You", "creator": "Joni Mitchell", "year": 1971, "genre": "Folk", "dark": false, "url": "https://www.youtube.com/watch?v=8rETNsBnNPg" },
+        { "title": "Higher Ground", "creator": "Stevie Wonder", "year": 1973, "genre": "Soul", "dark": false, "url": "https://www.youtube.com/watch?v=zGSxvH5i6XQ" },
+        { "title": "Three Little Birds", "creator": "Bob Marley & The Wailers", "year": 1977, "genre": "Reggae", "dark": false, "url": "https://www.youtube.com/watch?v=HNBCVM4KbUM" },
+        { "title": "Trans-Europa Express", "creator": "Kraftwerk", "year": 1977, "genre": "Electronic", "dark": false, "url": "https://www.youtube.com/watch?v=rFCN676Z7uo", "note": "German-language version." },
+        { "title": "Dreams", "creator": "Fleetwood Mac", "year": 1977, "genre": "Rock", "dark": false, "url": "https://www.youtube.com/watch?v=Y3ywicffOj4" }
       ]
     }
   ]

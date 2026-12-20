@@ -7,9 +7,7 @@ const { picksThrough } = require('../lib/picker');
 const { tasks } = require('../tasks.json');
 
 // Written out here, so a mistake in the picker's own rules can't hide itself.
-const LONG = ['new-country-dish', 'bake-scratch', 'black-and-white-movie', 'movie-1900s'];
-const GREEN = 'shades-of-green';
-const isWinter = (day) => ['12', '01', '02'].includes(day.slice(5, 7));
+const LONG = ['new-country-dish', 'black-and-white-movie', 'movie-1900s'];
 
 // Repeatable randomness, so a failure can be replayed.
 function seeded(seed) {
@@ -32,7 +30,6 @@ function assertRules(history) {
   history.forEach((pick, i) => {
     const where = `${pick.day} ${pick.id}`;
     if (LONG.includes(pick.id)) assert.ok(isWeekend(pick.day), `long task on a weekday: ${where}`);
-    if (pick.id === GREEN) assert.ok(!isWinter(pick.day), `green in winter: ${where}`);
     if (i === 0) return;
     assert.equal(pick.day, addDays(history[i - 1].day, 1), `missing day: ${where}`);
     assert.notEqual(pick.type, history[i - 1].type, `same type twice: ${where}`);
@@ -46,15 +43,7 @@ function assertRules(history) {
     if (round === finalRound) continue;
 
     const missing = tasks.filter((task) => !ids.has(task.id)).map((task) => task.id);
-    if (!missing.length) continue;
-    assert.deepEqual(missing, [GREEN], `round ${round} ended early`);
-
-    // Green may only be missed if it had no day it could run on.
-    picks.forEach((pick) => {
-      if (isWinter(pick.day)) return;
-      const before = history[history.indexOf(pick) - 1];
-      assert.equal(before?.type, 'Mindfulness', `green skipped though ${pick.day} was open`);
-    });
+    assert.deepEqual(missing, [], `round ${round} ended early`);
   }
 }
 
@@ -69,21 +58,6 @@ test('all rules hold through a first round launched on any day of a leap year', 
 test('every task runs', () => {
   const ids = new Set(simulate('2026-12-16', 366, 2).map((pick) => pick.id));
   assert.equal(ids.size, tasks.length);
-});
-
-test('a round starting November 30 uses its only chance for green', () => {
-  // Many seeds, because luck alone finds green's only day about 99% of the time.
-  for (let seed = 1; seed <= 1000; seed++) {
-    assert.equal(picksThrough(tasks, [], '2026-11-30', seeded(seed))[0].id, GREEN);
-  }
-});
-
-test('when green cannot follow another Mindfulness task, it is skipped', () => {
-  const history = tasks.map((task, i) => ({ day: addDays('2026-11-29', i + 1 - tasks.length), id: task.id, type: task.type, round: 1 }));
-  history[history.length - 1].type = 'Mindfulness';
-  const next = picksThrough(tasks, history, '2026-11-30', seeded(3)).at(-1);
-  assert.notEqual(next.type, 'Mindfulness');
-  assert.equal(next.round, 2);
 });
 
 test('asking again, or with an earlier date, changes nothing', () => {
@@ -153,7 +127,7 @@ test('a list that cannot follow the rules still gets a task every day', () => {
   const lists = [
     [{ id: 'only', minutes: 5, type: 'Writing' }],
     [{ id: 'long', minutes: 90, type: 'Film' }],
-    [{ id: GREEN, minutes: 10, type: 'Mindfulness' }],
+    [{ id: 'quiet', minutes: 10, type: 'Mindfulness' }],
   ];
   for (const list of lists) {
     assert.equal(picksThrough(list, picksThrough(list, [], '2026-12-16'), '2026-12-30').length, 15);
